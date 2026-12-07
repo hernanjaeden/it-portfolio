@@ -121,7 +121,7 @@ footer p { margin: 0; }
 
 @media print {
   body { background: #fff; color: #000; font-size: 11pt; line-height: 1.4; }
-  .site-header, .skip, .hero .btn, .actions { display: none !important; }
+  .site-header, .skip, .cta { display: none !important; }
   section { break-inside: avoid; padding: .5rem 0 !important; }
   .card { background: none; border: 1px solid #999; }
   a { color: #000; text-decoration: none; }
