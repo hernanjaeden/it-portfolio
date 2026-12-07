@@ -21,6 +21,15 @@ Search `index.html` for `[` and `your-` and replace:
 - Education: expected graduation date, relevant courses and certifications
 - Skills: remove anything you can't speak to in an interview
 
+## Checks
+
+```bash
+node scripts/check.mjs        # anchors, local files, one h1, img attrs, placeholders, SEO tags, sitemap
+node scripts/check.test.mjs   # confirms the check fails on a broken copy
+```
+
+Node stdlib only; exit code 0 on pass.
+
 ## Deploy
 
 All options are free and serve the folder as-is.
