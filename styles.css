@@ -104,8 +104,9 @@ p { margin: 0 0 1rem; max-width: 42rem; }
 
 /* Contact */
 .contact-list { list-style: none; margin: 0; padding: 0; }
-.contact-list li { padding: .6rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.contact-list li { padding: 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 .contact-list span { display: inline-block; min-width: 5.5rem; color: var(--muted); }
+.contact-list a { display: inline-block; padding: .6rem 0; }
 
 footer { border-top: 1px solid var(--border); padding: 1.5rem 0; color: var(--muted); font-size: .9rem; }
 footer p { margin: 0; }
