@@ -2,7 +2,7 @@
 
 A single-page, plain HTML + CSS portfolio. No build step, no JavaScript, no dependencies.
 
-Files: `index.html`, `styles.css`.
+Files: `index.html`, `styles.css`, `robots.txt`, `sitemap.xml`.
 
 ## Preview locally
 
@@ -11,15 +11,6 @@ Open `index.html` in a browser, or serve the folder:
 ```bash
 python -m http.server 8000   # then visit http://localhost:8000
 ```
-
-## Before publishing: fill the placeholders
-
-Search `index.html` for `[` and `your-` and replace:
-
-- Contact: email, GitHub and LinkedIn links
-- Experience: NewShine start year, part-time employer, dates and a real accomplishment
-- Education: expected graduation date, relevant courses and certifications
-- Skills: remove anything you can't speak to in an interview
 
 ## Deploy
 
