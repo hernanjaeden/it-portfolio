@@ -178,16 +178,18 @@ footer p { margin: 0; }
   .site-header nav { display: flex; justify-content: space-between; align-items: center; }
   .site-header ul { display: flex; gap: var(--s3); }
   .bay { grid-template-columns: 15rem 1fr; }
-  /* The rule between a skill and its proof is the cable; a skill with no link gets none */
-  .bay li { display: flex; align-items: center; gap: var(--s2); min-height: 44px; padding-block: 0; }
-  .bay li a { flex: 1; gap: var(--s2); }
-  .bay li a::before { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--accent); }
   .ports { grid-template-columns: repeat(16, minmax(0, 1fr)); }
   .ports li { white-space: nowrap; }
   .incident ol, .tools { grid-template-columns: 1fr 1fr; }
   .tools .wide { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
   .jobs { grid-template-columns: 1fr 1fr; }
   .jobs > li { padding: var(--s4); }
+}
+@media (min-width: 60rem) {
+  /* The rule between a skill and its proof is the cable; a skill with no link gets none */
+  .bay li { display: flex; align-items: center; gap: var(--s2); min-height: 44px; padding-block: 0; }
+  .bay li a { flex: 1; gap: var(--s2); }
+  .bay li a::before { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--accent); }
 }
 @media (min-width: 64rem) {
   .hero .wrap { grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 4vw, 4rem); }
@@ -228,6 +230,7 @@ footer p { margin: 0; }
   .incident ol, .tools { grid-template-columns: 1fr 1fr; }
   .incident { margin-top: .5rem; }
   .jobs { display: block; }
+  .jobs > li + li { margin-top: .8rem; }
   .incident h4 { color: var(--ink); }
   #monitoring { background: none; }
   h2, h3, h4, .note { break-after: avoid; }
@@ -244,5 +247,5 @@ footer p { margin: 0; }
   .jobs li li::marker { color: var(--ink); }
   .note { margin-top: 0; }
   .case .btn { min-height: 0; padding: 0; border: 0; }
-  .links a::after, .case .btn::after { content: "(" attr(href) ")"; font-size: .85em; margin-left: .5em; }
+  .links a::after, .case .btn::after, .bay li a[href^="http"]::after { content: "(" attr(href) ")"; font-size: .85em; margin-left: .5em; }
 }
