@@ -82,7 +82,7 @@
         <h2 id="mon-title">1,483 checks in 32 days</h2>
         <p class="note">Every half hour, a script I run checks that my finance app answers and that its PC has disk space left. The log runs from November 22 to December 23, 2026.<span class="screen"> Each port below is one day.</span></p>
         <div class="patch">
-          <ol class="ports" role="img" aria-label="32 days of checks. 26 days had no problems. December 6, 7, 8 and 22 had 4, 24, 9 and 4 failed connections. December 14 and 15 had 17 and 31 low disk warnings.">
+          <ol class="ports" role="img" aria-label="32 days of checks. 26 days had no problems. December 6, 7, 8 and 22 had 4, 24, 9 and 4 failed checks. December 14 and 15 had 17 and 31 low disk warnings.">
             <li class="ok"><svg viewBox="0 0 32 28"><use href="#jack"/></svg><span>Nov 22</span></li>
             <li class="ok"><svg viewBox="0 0 32 28"><use href="#jack"/></svg><span>23</span></li>
             <li class="ok"><svg viewBox="0 0 32 28"><use href="#jack"/></svg><span>24</span></li>
@@ -119,16 +119,16 @@
           <ul class="key">
             <li class="ok"><svg viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg>No problems</li>
             <li class="disk"><svg viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg>Mostly low disk warnings</li>
-            <li class="down"><svg viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg>Mostly failed connections</li>
+            <li class="down"><svg viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg>Mostly failed checks</li>
           </ul>
         </div>
         <div class="incident">
           <h3 id="full-disk">What went wrong in December</h3>
           <ol>
-            <li><h4>First sign</h4><p>On December 6 the check warned that the PC had 2.7 GB free. Overnight it hit zero. Across December 7 and 8, the app failed 33 checks.</p></li>
-            <li><h4>It came back</h4><p>The warnings stopped, then returned on December 14. By the next day the disk was full again, so whatever had cleared the first time was not a fix.</p></li>
-            <li><h4>The fix</h4><p>I moved a 34 GB project to a second drive, cleared old caches and removed installed packages from 33 idle project copies. Free space went from 0.6 GB to 164 GB.</p></li>
-            <li><h4>Since then</h4><p>No low disk warning through December 23. Four checks still failed on December 22, and I have not found out why yet.</p></li>
+            <li><h4>First sign</h4><p>On the evening of December 6, Windows warned that the PC was low on memory. About 40 minutes later, my check found only 2.7 GB of disk space left.</p></li>
+            <li><h4>Failed checks</h4><p>Across December 7 and 8, 33 checks failed. Only seven of them also found the disk low, so a full disk does not explain them all.</p></li>
+            <li><h4>The disk</h4><p>It ran out on December 7 and again on December 15. I moved a 34 GB project to a second drive, cleared old caches and removed installed packages from 33 idle project copies. Free space went from 0.6 GB to 164 GB.</p></li>
+            <li><h4>Still open</h4><p>The disk has had room since. Four checks failed on December 22, and Windows has warned about memory again. I suspect memory, but I have not confirmed it.</p></li>
           </ol>
         </div>
       </div>
