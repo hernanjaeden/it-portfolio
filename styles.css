@@ -18,7 +18,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; accent-color: var(--ac
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--body)/1.6 "Archivo", system-ui, sans-serif; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.btn.primary:focus-visible, .skip:focus-visible { outline-color: var(--on-deep); }
+.skip:focus-visible, .hero .btn:focus-visible { outline-color: var(--on-deep); }
+#projects .btn:focus-visible { outline-color: var(--ink); }
 h1, h2, h3 { margin: 0; line-height: 1.02; text-wrap: balance; font-stretch: 116%; font-weight: 800; letter-spacing: -.025em; }
 h2 { font-size: var(--h2); margin-bottom: var(--s4); }
 h3 { font-size: var(--h3); line-height: 1.2; letter-spacing: -.01em; margin-bottom: var(--s1); }
@@ -104,7 +105,13 @@ section { padding-block: var(--s5); }
 .shots:hover .phone { transform: translateY(-10px); }
 .built { color: var(--muted); font-size: var(--small); font-weight: 600; }
 .work { list-style: none; padding: 0; }
-.work > li { display: grid; gap: var(--s3); padding-block: var(--s4); border-top: 2px solid var(--ink); }
+.work > li { --rail: 3.25rem; position: relative; display: grid; gap: var(--s3); padding: var(--s4) 0 var(--s4) var(--rail); }
+.work > li + li::after { content: ""; position: absolute; top: 0; left: var(--rail); right: 0; border-top: 2px solid var(--ink); }
+/* One trunk cable runs behind every port; it starts and ends at the first and last port */
+.work > li::before { content: ""; position: absolute; left: 1rem; top: 0; bottom: 0; width: 6px; background: var(--accent); transform-origin: top; }
+.work > li:first-child::before { top: 3.25rem; border-radius: 3px 3px 0 0; }
+.work > li:last-child::before { bottom: auto; height: 3.25rem; }
+.port { position: absolute; left: 0; top: calc(var(--s4) - .1rem); width: 2.375rem; height: 2.08rem; }
 .work p:last-child { margin: 0; }
 .diagram { width: 100%; max-width: 27rem; overflow: visible; }
 .diagram .b { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
@@ -114,11 +121,15 @@ section { padding-block: var(--s5); }
 
 /* Experience and education */
 #experience { background: var(--surface); }
-.jobs { list-style: none; padding: 0; display: grid; gap: var(--s4); }
-.jobs h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; }
+.jobs { list-style: none; padding: 0; display: grid; gap: var(--s3); }
+.jobs > li { display: flex; flex-direction: column; background: var(--deep); color: var(--on-deep); border-radius: var(--r2); padding: var(--s3); }
+.jobs h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; margin-bottom: var(--s3); }
+.employer { display: inline-block; }
+.jobs .meta { order: -1; display: flex; align-items: center; gap: .6rem; color: var(--on-deep-muted); margin-bottom: var(--s3); }
+.jobs .meta::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--live); }
 .jobs ul { padding-left: 1.1rem; }
 .jobs li li { margin-bottom: var(--s1); }
-.jobs li li::marker { color: var(--muted); }
+.jobs li li::marker { color: var(--accent); }
 .meta { color: var(--muted); font-weight: 600; }
 #education { padding-block: var(--s4) var(--s5); background: var(--surface); }
 #education .wrap { border-top: 2px solid var(--ink); padding-top: var(--s4); }
@@ -152,8 +163,10 @@ footer p { margin: 0; }
   .site-header ul { display: flex; gap: var(--s3); }
   .columns { grid-template-columns: 2fr 3fr; }
   .bay { grid-template-columns: 13rem 1fr; }
-  .work > li { grid-template-columns: 1fr minmax(18rem, 27rem); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-  .jobs { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); }
+  .work > li { --rail: 5rem; grid-template-columns: 1fr minmax(18rem, 27rem); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .work > li > div { align-self: start; }
+  .jobs { grid-template-columns: 1fr 1fr; }
+  .jobs > li { padding: var(--s4); }
 }
 @media (min-width: 64rem) {
   .hero .wrap { grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
@@ -173,11 +186,14 @@ footer p { margin: 0; }
   .l2 { animation-delay: 1.3s !important; } .l3 { animation-delay: 1.45s !important; }
   @supports (animation-timeline: view()) {
     .diagram .cable { animation: draw linear backwards; animation-timeline: view(); animation-range: entry 40% cover 40%; }
+    /* Each segment starts exactly where the one above ends, so the drawn tip stays on one line of the screen */
+    .work > li::before { animation: run linear backwards; animation-timeline: view(); animation-range: entry-crossing 35vh entry-crossing calc(100% + 35vh); }
     .cord { animation: plug-in var(--ease) backwards; animation-timeline: view(); animation-range: entry 60% cover 45%; }
   }
 }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 @keyframes packet { from { stroke-dashoffset: 6; opacity: 1; } to { stroke-dashoffset: -100; opacity: 1; } }
+@keyframes run { from { transform: scaleY(0); } }
 @keyframes plug-in { from { transform: translateY(110px); } }
 @keyframes light { from { fill: var(--deep-line); } }
 @media (prefers-reduced-motion: reduce) {
@@ -188,13 +204,15 @@ footer p { margin: 0; }
 @media print {
   :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #333; --deep: #fff; --on-deep: #000; --on-deep-muted: #333; --accent: #fff; --accent-ink: #000; --s5: .75rem; --s4: .6rem; --h1: 26pt; --h2: 16pt; --h3: 12pt; }
   body { font-size: 10.5pt; line-height: 1.4; }
-  .site-header, .skip, .cta, .topology, .plug, .diagram, .jack, .icon, .shots { display: none !important; }
+  .site-header, .skip, .cta, .topology, .plug, .diagram, .jack, .icon, .shots, .work > li::before, .jobs .meta::before { display: none !important; }
   .statement, .diploma h3, .jobs h3, .feature h3 { font-size: 13pt; }
   .email a { font-size: 13pt; }
   .hero .wrap, .feature, .work > li { display: block; }
   .bay, .work > li, .jobs > li { break-inside: avoid; }
   .hero, #about, section { padding-block: .5rem; }
-  .panel { padding: 0; }
+  .panel, .jobs > li { padding: 0; }
+  .work > li { padding: .5rem 0; }
+  .work > li + li::after { left: 0; }
   .note { margin-top: 0; }
   .feature .btn { min-height: 0; padding: 0; border: 0; }
   .links a::after, .feature .btn::after { content: "(" attr(href) ")"; font-size: .85em; margin-left: .5em; }
