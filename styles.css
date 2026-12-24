@@ -176,7 +176,7 @@ a.shots:hover .phone { transform: translateY(-10px); }
 .opening .lead { max-width: 38ch; }
 .log { margin: var(--s4) 0 0; background: #071d25; border: 1px solid var(--deep-line); border-radius: var(--r2); padding: var(--s3); }
 .log figcaption { font-size: var(--h3); font-weight: 750; line-height: 1.2; }
-.log h3 { font-size: var(--body); font-weight: 650; margin: var(--s3) 0 0; }
+.log h2 { font-size: var(--body); font-weight: 650; margin: var(--s3) 0 0; }
 .log p { color: var(--on-deep-muted); margin: var(--s2) 0 0; max-width: 70ch; }
 .days, .axis { display: grid; grid-template-columns: repeat(38, minmax(0, 1fr)); gap: 2px; }
 .days { height: 8rem; padding-top: 1.5rem; border-bottom: 1px solid var(--deep-line); }
@@ -287,6 +287,8 @@ footer p { margin: 0; }
   .opening h1 { font-size: 22pt; }
   .log { background: none; color: #000; border: 0; padding: 0; }
   .days { --c: #000; height: 4rem; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .log details { display: none; }
+  .log summary { display: none; }
+  .log details::details-content { content-visibility: visible; block-size: auto; }
+  .log tr { break-inside: avoid; }
   .writeup article p { font-size: 10.5pt; }
 }

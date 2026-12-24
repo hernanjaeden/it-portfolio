@@ -1,11 +1,26 @@
 // Zero-dependency site check. Usage: node scripts/check.mjs [path/to/index.html]; with no path, every page in sitemap.xml
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, relative, resolve } from "node:path";
+import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 const locsIn = (file) => [...readFileSync(file, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+
+// The homepage URL is the prefix of every other one, so it is the shortest whatever the order.
+const homeOf = (locs) => locs.reduce((a, b) => (b.length < a.length ? b : a), locs[0] ?? "");
+
+function siteRootOf(dir) {
+  if (existsSync(resolve(dir, "sitemap.xml"))) return dir;
+  return dirname(dir) === dir ? null : siteRootOf(dirname(dir));
+}
+
+function checkStyles(file, fail) {
+  for (const [, u] of readFileSync(file, "utf8").matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
+    if (/^(#|https?:|data:)/.test(u)) continue;
+    if (!existsSync(resolve(dirname(file), u.trim().split(/[?#]/)[0]))) fail(`stylesheet file missing: ${u}`);
+  }
+}
 
 function checkPage(page) {
   const dir = dirname(page);
@@ -13,7 +28,16 @@ function checkPage(page) {
   if (!existsSync(page)) return fail("page missing");
   const html = readFileSync(page, "utf8");
 
-  const ids = new Set([...html.matchAll(/\sid=["']([^"']+)["']/g)].map((m) => m[1]));
+  const idList = [...html.matchAll(/\sid=["']([^"']+)["']/g)].map((m) => m[1]);
+  const ids = new Set(idList);
+  for (const id of ids) {
+    if (idList.indexOf(id) !== idList.lastIndexOf(id)) fail(`duplicate id: ${id}`);
+  }
+  for (const [, attr, value] of html.matchAll(/\s(aria-labelledby|aria-describedby)=["']([^"']+)["']/g)) {
+    for (const id of value.trim().split(/\s+/)) {
+      if (!ids.has(id)) fail(`${attr} points to missing id: ${id}`);
+    }
+  }
   for (const [, h] of html.matchAll(/href=["']#([^"']*)["']/g)) {
     if (h && !ids.has(h)) fail(`anchor #${h} has no matching id`);
   }
@@ -21,7 +45,9 @@ function checkPage(page) {
   for (const [, dq, sq] of html.matchAll(/\s(?:href|src)=(?:"([^"]+)"|'([^']+)')/g)) {
     const u = dq ?? sq;
     if (/^(#|https?:|mailto:|tel:|data:)/.test(u)) continue;
-    if (!existsSync(resolve(dir, u.split(/[?#]/)[0]))) fail(`missing local file: ${u}`);
+    const file = resolve(dir, u.split(/[?#]/)[0]);
+    if (!existsSync(file)) fail(`missing local file: ${u}`);
+    else if (file.endsWith(".css")) checkStyles(file, fail);
   }
 
   const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
@@ -40,15 +66,20 @@ function checkPage(page) {
 
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (!canonical) fail("canonical link missing");
-  // A page in a subfolder shares the sitemap and preview image one level up.
-  const sitemapPath = [dir, dirname(dir)].map((d) => resolve(d, "sitemap.xml")).find((f) => existsSync(f));
-  const locs = sitemapPath ? locsIn(sitemapPath) : [];
-  if (!sitemapPath) fail("sitemap.xml missing");
-  else if (canonical && !locs.includes(canonical)) fail(`sitemap loc (${locs.join(", ")}) != canonical (${canonical})`);
+  const siteRoot = siteRootOf(dir);
+  const locs = siteRoot ? locsIn(resolve(siteRoot, "sitemap.xml")) : [];
+  const home = homeOf(locs);
+  if (!siteRoot) fail("sitemap.xml missing");
+  else {
+    const folder = relative(siteRoot, dir).split(sep).join("/");
+    const url = home + (folder && `${folder}/`);
+    if (!locs.includes(url)) fail(`page not in sitemap: ${url}`);
+    if (canonical && canonical !== url) fail(`canonical (${canonical}) should be ${url}`);
+  }
 
   const ogImage = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
   if (!ogImage) fail("og:image missing");
-  else if (locs[0] && ogImage.startsWith(locs[0]) && !existsSync(resolve(dirname(sitemapPath), ogImage.slice(locs[0].length)))) {
+  else if (home && ogImage.startsWith(home) && !existsSync(resolve(siteRoot, ogImage.slice(home.length)))) {
     fail(`og:image file missing: ${ogImage}`);
   }
 
@@ -60,11 +91,15 @@ function checkPage(page) {
 
 if (process.argv[2]) checkPage(resolve(process.argv[2]));
 else {
-  const home = resolve(root, "index.html");
   const sitemap = resolve(root, "sitemap.xml");
   const locs = existsSync(sitemap) ? locsIn(sitemap) : [];
-  checkPage(home);
-  for (const loc of locs.slice(1)) checkPage(resolve(root, loc.replace(locs[0], ""), "index.html"));
+  const home = homeOf(locs);
+  checkPage(resolve(root, "index.html"));
+  for (const loc of locs) {
+    if (loc === home) continue;
+    if (loc.startsWith(home)) checkPage(resolve(root, loc.slice(home.length), "index.html"));
+    else errors.push(`sitemap.xml: ${loc} is outside ${home}`);
+  }
 }
 
 if (errors.length) {
