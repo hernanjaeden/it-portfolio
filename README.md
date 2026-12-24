@@ -40,4 +40,4 @@ All options are free and serve the folder as-is.
 
 ## Accessibility notes
 
-Semantic landmarks, skip link, visible focus styles, one `h1` with ordered headings, AA-contrast colours, 44px tap targets, and `prefers-reduced-motion` respected. The hero map has a text description; decorative diagrams are hidden from screen readers. Animations run once and stop.
+Semantic landmarks, skip link, visible focus styles, one `h1` with ordered headings, AA-contrast colours, 44px tap targets, and `prefers-reduced-motion` respected. The home server map and the monitoring chart have text descriptions; decorative diagrams are hidden from screen readers. Animations follow scrolling and are off when reduced motion is set.

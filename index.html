@@ -80,9 +80,9 @@
     <section id="monitoring" aria-labelledby="mon-title">
       <div class="wrap">
         <h2 id="mon-title">1,483 checks in 32 days</h2>
-        <p class="note">Every half hour, a script I run checks that my finance app answers and that its PC has disk space left. The log runs from November 22 to December 23, 2026.<span class="screen"> Each port below is one day.</span></p>
+        <p class="note">Every half hour, a script I run checks that my finance app answers and that its PC has disk space left. The log runs from November 22 to December 23, 2026. Another 30 checks never ran, 18 of them on December 7.<span class="screen"> Each port below is one day.</span></p>
         <div class="patch">
-          <ol class="ports" role="img" aria-label="32 days of checks. 26 days had no problems. December 6, 7, 8 and 22 had 4, 24, 9 and 4 failed checks. December 14 and 15 had 17 and 31 low disk warnings.">
+          <div role="img" aria-label="32 days of checks. 26 days had no failed checks or disk warnings. December 6, 7, 8 and 22 had 4, 24, 9 and 4 failed checks. December 14 and 15 had 17 and 31 low disk warnings, and December 15 also had one failed check."><ol class="ports">
             <li class="ok"><svg viewBox="0 0 32 28"><use href="#jack"/></svg><span>Nov 22</span></li>
             <li class="ok"><svg viewBox="0 0 32 28"><use href="#jack"/></svg><span>23</span></li>
             <li class="ok"><svg viewBox="0 0 32 28"><use href="#jack"/></svg><span>24</span></li>
@@ -115,9 +115,9 @@
             <li class="ok"><svg viewBox="0 0 32 28"><use href="#jack"/></svg><span>21</span></li>
             <li class="down"><svg viewBox="0 0 32 28"><use href="#jack"/></svg><b>4</b><span>22</span></li>
             <li class="ok"><svg viewBox="0 0 32 28"><use href="#jack"/></svg><span>23</span></li>
-          </ol>
+          </ol></div>
           <ul class="key">
-            <li class="ok"><svg viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg>No problems</li>
+            <li class="ok"><svg viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg>No failed checks or disk warnings</li>
             <li class="disk"><svg viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg>Mostly low disk warnings</li>
             <li class="down"><svg viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg>Mostly failed checks</li>
           </ul>
@@ -128,7 +128,7 @@
             <li><h4>First sign</h4><p>The Windows log shows low memory warnings from November 16, then on five of the first six days of December. On the evening of December 6, my check found only 2.7 GB of disk space left.</p></li>
             <li><h4>Failed checks</h4><p>Across December 7 and 8, 33 checks failed. Only seven of them also found the disk low, so a full disk does not explain them all.</p></li>
             <li><h4>The disk</h4><p>It ran out on December 7 and again on December 15. I moved a 34 GB project to a second drive, cleared old caches and removed installed packages from 33 idle project copies. Free space went from 0.6 GB to 164 GB.</p></li>
-            <li><h4>Still open</h4><p>The disk has had room since. Four checks failed on December 22, and Windows has warned about memory again. I suspect memory, but I have not confirmed it.</p></li>
+            <li><h4>Still open</h4><p>The disk has had room since. One check failed minutes after the cleanup and four more on December 22, and Windows has warned about memory again. I suspect memory, but I have not confirmed it.</p></li>
           </ol>
         </div>
       </div>
@@ -161,7 +161,7 @@
           <div>
             <h3 id="finance">Finance and calendar app</h3>
             <p>My own version of a budgeting app, with school and work shifts in the same calendar. It runs on my own PC, so my finances stay there.</p>
-            <p>The server uses no outside packages at runtime, and 104 automated tests cover it. The screens here use sample data.</p>
+            <p>The server uses no outside packages at runtime, and 104 automated tests cover it.<span class="screen"> The screens here use sample data.</span></p>
             <p class="built">Node.js, React, SQLite</p>
           </div>
         </article>
@@ -174,7 +174,7 @@
           <div>
             <h3 id="control">Remote control for my PC</h3>
             <p>My own take on remote desktop tools, built for a phone. I can see what the PC is doing, lock it, find a file or stop a job from anywhere.</p>
-            <p>It is only reachable over my private Tailscale network. It builds on two open source projects, T3 Code and Orca. The screens here use sample data.</p>
+            <p>It is only reachable over my private Tailscale network. It builds on two open source projects, T3 Code and Orca.<span class="screen"> The screens here use sample data.</span></p>
             <p class="built">Rust, TypeScript, Tailscale</p>
           </div>
         </article>
@@ -207,8 +207,8 @@
 
         <h3 class="more">Smaller tools</h3>
         <ul class="tools">
-          <li class="wide"><h4>Morning test run</h4><div><p>A scheduled job, set for 7:30 each morning, runs the tests for 13 of my projects and lists any that failed. The finance app, Tutor, agent-bus and routerd are all on it.</p><p class="built">Python, Task Scheduler</p></div></li>
-          <li id="price-watch"><h4>Price watch</h4><p>Checks 30 supplier products every day, keeps the history and alerts my phone when a price drops. 16 automated tests cover it.</p><p class="built">Python, Task Scheduler</p></li>
+          <li class="wide"><h4>Morning test run</h4><div><p>A scheduled job, set for 7:30 each morning, runs 13 test suites across my projects and lists any that failed. The finance app, Tutor, agent-bus and routerd are all on it.</p><p class="built">Python, Task Scheduler</p></div></li>
+          <li id="price-watch"><h4>Price watch</h4><p>Set to check 30 supplier products each day. It keeps the history and alerts my phone when a price drops. 16 automated tests cover it.</p><p class="built">Python, Task Scheduler</p></li>
           <li id="tutor"><h4>Tutor</h4><p>Turns course slides into practice questions and holds back the answer until I have tried.</p><p class="built">Python, JavaScript</p></li>
           <li id="agent-bus"><h4>agent-bus</h4><p>A shared log where automated jobs post their status, so I can see what is running in one place.</p><p class="built">Python, SQLite</p></li>
           <li><h4>routerd</h4><p>Sends each AI request to the cheapest suitable model, and moves up to a stronger one if it fails.</p><p class="built">HTTP proxy, routing rules</p></li>
@@ -226,7 +226,7 @@
             <ul>
               <li><span>Windows 11 upkeep and troubleshooting</span><a href="#full-disk">Traced and cleared a full disk</a></li>
               <li><span>Hosting web apps on a PC</span><a href="#finance">Finance and calendar app</a></li>
-              <li><span>Scheduled jobs</span><a href="#price-watch">Price watch, every day</a></li>
+              <li><span>Scheduled jobs</span><a href="#price-watch">Price watch</a></li>
               <li><span>Git and GitHub</span><a href="https://github.com/hernanjaeden/it-portfolio">The code for this site</a></li>
             </ul>
           </div>
