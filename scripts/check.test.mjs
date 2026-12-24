@@ -48,6 +48,9 @@ const cases = [
   ["whole site, listed page missing", swap("full-disk/</loc>", "a/b/</loc>"), null, "page missing", "sitemap.xml", ""],
   ["writeup link to missing homepage id", swap('index.html#skills"', 'index.html#nope"'), null, "index.html#nope has no matching id", "full-disk/index.html"],
   ["whole site, linked page not in sitemap", (x) => x.replace(/<url>\s*<loc>[^<]*full-disk\/<\/loc>[\s\S]*?<\/url>/, ""), null, "page not in sitemap", "sitemap.xml", ""],
+  ["folder link", addBody('<a href="full-disk/">x</a>'), null, null],
+  ["folder link to missing id", addBody('<a href="full-disk/#nope">x</a>'), null, "full-disk/#nope has no matching id"],
+  ["page not named index.html", () => "<h1>x</h1>", null, "page must be named index.html", "extra.html"],
   ["writeup preview image gone", (h) => h, "og.png", "og:image file missing", "full-disk/index.html"],
 ];
 

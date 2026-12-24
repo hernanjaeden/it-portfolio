@@ -1,6 +1,6 @@
 // Zero-dependency site check. Usage: node scripts/check.mjs [path/to/index.html]; with no path, every page in sitemap.xml or linked from one
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { dirname, relative, resolve, sep } from "node:path";
+import { basename, dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -30,6 +30,8 @@ function checkPage(page) {
   const dir = dirname(page);
   const fail = (m) => errors.push(`${relative(process.cwd(), page)}: ${m}`);
   if (!existsSync(page)) return fail("page missing");
+  // Page URLs are folder URLs, so any other filename cannot be matched to its sitemap entry.
+  if (basename(page) !== "index.html") return fail("page must be named index.html in its own folder");
   const html = readFileSync(page, "utf8");
 
   const idList = idsIn(html);

@@ -102,7 +102,7 @@
       <section>
         <h2>What Windows had logged</h2>
         <div>
-          <p>The Windows System log on that PC goes back to November 4. It had low memory warnings on November 16, three weeks before my first disk warning, and on five of the first six days of December. On December 7 it recorded that virtual memory was too low. That afternoon one run of my check crashed, with the code Windows uses when it runs out of virtual memory. Memory doesn't account for everything either: Windows logged no warning on December 8, 22 or 24, when 16 checks failed.</p>
+          <p>The Windows System log on that PC goes back to November 4. It had low memory warnings on November 16, three weeks before my first disk warning, and on five of the first six days of December. On December 7 it recorded that virtual memory was too low. That afternoon one run of my check crashed, with the code Windows uses when it runs out of virtual memory. The warnings don't line up with every failure either: Windows logged none on December 8, 22 or 24, when 16 checks failed.</p>
           <p>My log also records how long each check took. A normal one finishes in under a second. On December 7, half of them took close to three minutes or longer, and the script at that time gave up on the app after 21 seconds at most. Most of that wait came from somewhere other than the app, which makes me think the whole PC was stalling.</p>
         </div>
       </section>
@@ -116,8 +116,8 @@
         <h2>Still open</h2>
         <div>
           <p>I now suspect memory, but I haven't confirmed it, because the check never recorded how much was free. On seven other days Windows warned about memory and none of my checks failed.</p>
-          <p>Four more checks failed on December 22 and three on the morning of December 24, all with plenty of disk space. On December 24 I changed the check to try a slow request a second time. A failed check now also records free memory, unless the check itself crashes, so I should have a number to compare next time.</p>
-          <p class="aside">I used AI tools to search the logs and draft this page.</p>
+          <p>Four more checks failed on December 22 and three on the morning of December 24, all with plenty of disk space. On December 24 I changed the check to try a slow request a second time. A failed check now also records free memory, unless the check itself crashes or is stopped for running too long, so I should have a number to compare next time.</p>
+          <p class="aside">I used AI tools to search the logs, change the check and draft this page.</p>
           <p class="cta"><a class="btn" href="../index.html#monitoring">See the rest of my monitoring</a></p>
         </div>
       </section>
