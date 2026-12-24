@@ -1,8 +1,8 @@
 # Jaeden Hernan — IT Portfolio
 
-A single-page, plain HTML + CSS portfolio. No build step, no JavaScript, no dependencies.
+A plain HTML + CSS portfolio. No build step, no JavaScript, no dependencies.
 
-Files: `index.html`, `styles.css`, `og.png`, `robots.txt`, `sitemap.xml`; font, favicon and screenshots in `assets/`; checks in `scripts/`.
+Files: `index.html`, `full-disk/` (writeup), `styles.css`, `og.png`, `robots.txt`, `sitemap.xml`; font, favicon and screenshots in `assets/`; checks in `scripts/`.
 
 The Archivo font is self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`). Category icons are from [Lucide](https://lucide.dev) (ISC, some from Feather under MIT; `assets/LICENSE-lucide.txt`). The network map and project diagrams are inline SVG.
 
@@ -36,7 +36,7 @@ All options are free and serve the folder as-is.
 
 **Cloudflare Pages** — connect the repo, framework preset "None", build command empty, output directory `/`.
 
-**Any web host** — upload `index.html`, `styles.css`, `og.png`, `robots.txt`, `sitemap.xml` and the `assets` folder to the web root.
+**Any web host** — upload `index.html`, `styles.css`, `og.png`, `robots.txt`, `sitemap.xml` and the `assets` and `full-disk` folders to the web root.
 
 ## Accessibility notes
 

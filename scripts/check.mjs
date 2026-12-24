@@ -1,10 +1,13 @@
-// Zero-dependency site check. Usage: node scripts/check.mjs [path/to/index.html]; with no path, every page in sitemap.xml
-import { existsSync, readFileSync } from "node:fs";
+// Zero-dependency site check. Usage: node scripts/check.mjs [path/to/index.html]; with no path, every page in sitemap.xml or linked from one
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
+const checked = new Set();
+const linked = new Set();
+const idsIn = (html) => [...html.matchAll(/\sid=["']([^"']+)["']/g)].map((m) => m[1]);
 const locsIn = (file) => [...readFileSync(file, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
 // The homepage URL is the prefix of every other one, so it is the shortest whatever the order.
@@ -23,12 +26,13 @@ function checkStyles(file, fail) {
 }
 
 function checkPage(page) {
+  checked.add(page);
   const dir = dirname(page);
   const fail = (m) => errors.push(`${relative(process.cwd(), page)}: ${m}`);
   if (!existsSync(page)) return fail("page missing");
   const html = readFileSync(page, "utf8");
 
-  const idList = [...html.matchAll(/\sid=["']([^"']+)["']/g)].map((m) => m[1]);
+  const idList = idsIn(html);
   const ids = new Set(idList);
   for (const id of ids) {
     if (idList.indexOf(id) !== idList.lastIndexOf(id)) fail(`duplicate id: ${id}`);
@@ -45,9 +49,15 @@ function checkPage(page) {
   for (const [, dq, sq] of html.matchAll(/\s(?:href|src)=(?:"([^"]+)"|'([^']+)')/g)) {
     const u = dq ?? sq;
     if (/^(#|https?:|mailto:|tel:|data:)/.test(u)) continue;
-    const file = resolve(dir, u.split(/[?#]/)[0]);
+    const path = resolve(dir, u.split(/[?#]/)[0]);
+    const file = existsSync(path) && statSync(path).isDirectory() ? resolve(path, "index.html") : path;
     if (!existsSync(file)) fail(`missing local file: ${u}`);
     else if (file.endsWith(".css")) checkStyles(file, fail);
+    else if (file.endsWith(".html")) {
+      linked.add(file);
+      const id = u.split("#")[1];
+      if (id && !idsIn(readFileSync(file, "utf8")).includes(id)) fail(`link ${u} has no matching id`);
+    }
   }
 
   const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
@@ -100,6 +110,8 @@ else {
     if (loc.startsWith(home)) checkPage(resolve(root, loc.slice(home.length), "index.html"));
     else errors.push(`sitemap.xml: ${loc} is outside ${home}`);
   }
+  // A Set visits entries added while it is being looped over, so pages linked from linked pages are covered too.
+  for (const page of linked) if (!checked.has(page)) checkPage(page);
 }
 
 if (errors.length) {

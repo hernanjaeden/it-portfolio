@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Why a full disk didn't explain my app outage | Jaeden Hernan</title>
-  <meta name="description" content="How I checked my own explanation for two days of failed checks on a home-run finance app, and what the Windows logs showed instead.">
-  <meta property="og:title" content="Why a full disk didn't explain my app outage">
-  <meta property="og:description" content="How I checked my own explanation for two days of failed checks on a home-run finance app, and what the Windows logs showed instead.">
+  <title>Did a full disk cause my app outage? | Jaeden Hernan</title>
+  <meta name="description" content="How I checked my own explanation for two days of failed checks on a home-run finance app, and what the Windows logs added.">
+  <meta property="og:title" content="Did a full disk cause my app outage?">
+  <meta property="og:description" content="How I checked my own explanation for two days of failed checks on a home-run finance app, and what the Windows logs added.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://hernanjaeden.github.io/it-portfolio/full-disk/">
   <meta property="og:image" content="https://hernanjaeden.github.io/it-portfolio/og.png">
@@ -39,11 +39,11 @@
   <main id="main" class="writeup">
     <div class="opening">
       <div class="wrap">
-        <h1>Why a full disk didn't explain my app outage</h1>
+        <h1>Did a full disk cause my app outage?</h1>
         <p class="lead">Thirty-three checks failed in two days while the disk was running out. Only seven of those checks also found the disk low.</p>
         <p class="status">Jaeden Hernan, <time datetime="2026-12-24">December 24, 2026</time></p>
         <figure class="log">
-          <figcaption>The second time the disk ran low, the app kept answering</figcaption>
+          <figcaption>Failed checks, low disk readings and memory warnings by day</figcaption>
           <h2>Failed checks</h2>
           <div class="days failed" role="img" aria-label="Failed checks per day: 4 on December 6, 24 on December 7, 9 on December 8, 1 on December 15 and 4 on December 22."><i class="none" title="November 16: my log had not started"></i><i class="none" title="November 17: my log had not started"></i><i class="none" title="November 18: my log had not started"></i><i class="none" title="November 19: my log had not started"></i><i class="none" title="November 20: my log had not started"></i><i class="none" title="November 21: my log had not started"></i><i title="November 22: 0 failed checks"></i><i title="November 23: 0 failed checks"></i><i title="November 24: 0 failed checks"></i><i title="November 25: 0 failed checks"></i><i title="November 26: 0 failed checks"></i><i title="November 27: 0 failed checks"></i><i title="November 28: 0 failed checks"></i><i title="November 29: 0 failed checks"></i><i title="November 30: 0 failed checks"></i><i title="December 1: 0 failed checks"></i><i title="December 2: 0 failed checks"></i><i title="December 3: 0 failed checks"></i><i title="December 4: 0 failed checks"></i><i title="December 5: 0 failed checks"></i><i style="--n:4" title="December 6: 4 failed checks"></i><i style="--n:24" title="December 7: 24 failed checks"><b>24</b></i><i style="--n:9" title="December 8: 9 failed checks"></i><i title="December 9: 0 failed checks"></i><i title="December 10: 0 failed checks"></i><i title="December 11: 0 failed checks"></i><i title="December 12: 0 failed checks"></i><i title="December 13: 0 failed checks"></i><i title="December 14: 0 failed checks"></i><i style="--n:1" title="December 15: 1 failed checks"></i><i title="December 16: 0 failed checks"></i><i title="December 17: 0 failed checks"></i><i title="December 18: 0 failed checks"></i><i title="December 19: 0 failed checks"></i><i title="December 20: 0 failed checks"></i><i title="December 21: 0 failed checks"></i><i style="--n:4" title="December 22: 4 failed checks"><b>4</b></i><i title="December 23: 0 failed checks"></i></div>
           <h2>Low disk readings</h2>
@@ -95,27 +95,28 @@
       <section>
         <h2>Counting the runs</h2>
         <div>
-          <p>I went through the runs one by one, and the count didn't fit. Only seven of the 33 failed checks also found the disk low. On December 14 and 15 the disk ran low again, down to zero at one point, and all 48 checks that reported it still got an answer from the app.</p>
+          <p>I compared the failed checks with the disk readings, and the count didn't fit. Only seven of the 33 failed checks also found the disk low. Another 18 checks never ran on December 7. On December 14 and 15 the disk ran low again, down to zero at one point, and all 48 checks that reported it still got an answer from the app.</p>
+          <p>The two weeks aren't a fair comparison, though. Windows uses a page file on disk as extra memory, and since December 9 mine has been on the D: drive. The sizes Windows logged suggest it was on C: during the outage, so the full disk may have added to a memory shortage that week.</p>
         </div>
       </section>
       <section>
         <h2>What Windows had logged</h2>
         <div>
-          <p>The Windows System log on that PC goes back to November 4. It had low memory warnings on November 16, three weeks before my first disk warning, and on five of the first six days of December. On December 7 it recorded that virtual memory was too low. That afternoon one run of my check crashed, with the code Windows uses when it runs out of virtual memory.</p>
-          <p>My log also records how long each check took. A normal one finishes in under a second. On December 7, half of them took close to three minutes or longer, and the script gives up on the app after 21 seconds at most. Most of that wait came from somewhere other than the app, which makes me think the whole PC was stalling.</p>
+          <p>The Windows System log on that PC goes back to November 4. It had low memory warnings on November 16, three weeks before my first disk warning, and on five of the first six days of December. On December 7 it recorded that virtual memory was too low. That afternoon one run of my check crashed, with the code Windows uses when it runs out of virtual memory. Memory doesn't account for everything either: Windows logged no warning on December 8, 22 or 24, when 16 checks failed.</p>
+          <p>My log also records how long each check took. A normal one finishes in under a second. On December 7, half of them took close to three minutes or longer, and the script at that time gave up on the app after 21 seconds at most. Most of that wait came from somewhere other than the app, which makes me think the whole PC was stalling.</p>
         </div>
       </section>
       <section>
         <h2>Fixing the disk anyway</h2>
         <div>
-          <p>On December 15 I moved a 34 GB project to a second drive, cleared old caches and deleted the installed packages from 33 project copies I wasn't using. Free space went from 0.6 GB to 164 GB, and there have been no low disk warnings since.</p>
+          <p>On December 15, with the help of AI tools, I moved a 34 GB project to a second drive, cleared old caches and deleted the installed packages from 33 project copies I wasn't using. Free space went from 0.6 GB to 164 GB, and there have been no low disk warnings since.</p>
         </div>
       </section>
       <section>
         <h2>Still open</h2>
         <div>
           <p>I now suspect memory, but I haven't confirmed it, because the check never recorded how much was free. On seven other days Windows warned about memory and none of my checks failed.</p>
-          <p>Four more checks failed on December 22 and three on the morning of December 24, all with plenty of disk space. I have since changed the check so that a failure also records free memory, which gives me a number to compare the next time it happens.</p>
+          <p>Four more checks failed on December 22 and three on the morning of December 24, all with plenty of disk space. On December 24 I changed the check to try a slow request a second time. A failed check now also records free memory, unless the check itself crashes, so I should have a number to compare next time.</p>
           <p class="aside">I used AI tools to search the logs and draft this page.</p>
           <p class="cta"><a class="btn" href="../index.html#monitoring">See the rest of my monitoring</a></p>
         </div>
