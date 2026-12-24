@@ -18,6 +18,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; accent-color: var(--ac
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--body)/1.6 "Archivo", system-ui, sans-serif; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.btn.primary:focus-visible, .skip:focus-visible { outline-color: var(--on-deep); }
 h1, h2, h3 { margin: 0; line-height: 1.02; text-wrap: balance; font-stretch: 116%; font-weight: 800; letter-spacing: -.025em; }
 h2 { font-size: var(--h2); margin-bottom: var(--s4); }
 h3 { font-size: var(--h3); line-height: 1.2; letter-spacing: -.01em; margin-bottom: var(--s1); }
@@ -140,6 +141,7 @@ section { padding-block: var(--s5); }
 }
 .email a:hover { color: var(--accent); }
 .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+.nowrap { white-space: nowrap; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 footer { background: var(--deep); color: var(--on-deep-muted); padding-block: var(--s3); font-size: var(--small); }
 footer p { margin: 0; }
@@ -186,7 +188,7 @@ footer p { margin: 0; }
 @media print {
   :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #333; --deep: #fff; --on-deep: #000; --on-deep-muted: #333; --accent: #fff; --accent-ink: #000; --s5: .75rem; --s4: .6rem; --h1: 26pt; --h2: 16pt; --h3: 12pt; }
   body { font-size: 10.5pt; line-height: 1.4; }
-  .site-header, .skip, .cta, .topology, .plug, .diagram, .jack, .icon, .shots, .feature .btn { display: none !important; }
+  .site-header, .skip, .cta, .topology, .plug, .diagram, .jack, .icon, .shots { display: none !important; }
   .statement, .diploma h3, .jobs h3, .feature h3 { font-size: 13pt; }
   .email a { font-size: 13pt; }
   .hero .wrap, .feature, .work > li { display: block; }
@@ -194,5 +196,6 @@ footer p { margin: 0; }
   .hero, #about, section { padding-block: .5rem; }
   .panel { padding: 0; }
   .note { margin-top: 0; }
-  .links a::after { content: "(" attr(href) ")"; font-size: .85em; margin-left: .5em; }
+  .feature .btn { min-height: 0; padding: 0; border: 0; }
+  .links a::after, .feature .btn::after { content: "(" attr(href) ")"; font-size: .85em; margin-left: .5em; }
 }

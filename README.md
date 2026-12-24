@@ -4,7 +4,7 @@ A single-page, plain HTML + CSS portfolio. No build step, no JavaScript, no depe
 
 Files: `index.html`, `styles.css`, `og.png`, `robots.txt`, `sitemap.xml`; font, favicon and screenshots in `assets/`; checks in `scripts/`.
 
-The Archivo font is self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`). Category icons are from [Lucide](https://lucide.dev) (ISC). The network map and project diagrams are inline SVG.
+The Archivo font is self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`). Category icons are from [Lucide](https://lucide.dev) (ISC, some from Feather under MIT; `assets/LICENSE-lucide.txt`). The network map and project diagrams are inline SVG.
 
 ## Preview locally
 
@@ -29,7 +29,7 @@ All options are free and serve the folder as-is.
 
 **GitHub Pages**
 1. Push this folder to a GitHub repo.
-2. Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
+2. Settings → Pages → Source: "Deploy from a branch", branch `master`, folder `/ (root)`.
 3. Site appears at `https://<username>.github.io/<repo>/`.
 
 **Netlify** — drag the folder onto app.netlify.com/drop, or connect the repo with no build command and publish directory `.`.
