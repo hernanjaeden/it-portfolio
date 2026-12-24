@@ -127,7 +127,7 @@
           <ol>
             <li><h4>First sign</h4><p>The Windows log shows low memory warnings from November 16, then on five of the first six days of December. On the evening of December 6, my check found only 2.7 GB of disk space left.</p></li>
             <li><h4>Failed checks</h4><p>Across December 7 and 8, 33 checks failed. Only seven of them also found the disk low, so a full disk does not explain them all.</p></li>
-            <li><h4>The disk</h4><p>It ran out on December 7 and again on December 15. I moved a 34 GB project to a second drive, cleared old caches and removed installed packages from 33 idle project copies. Free space went from 0.6 GB to 164 GB.</p></li>
+            <li><h4>The disk</h4><p>It ran out on December 7 and again on December 15. With the help of AI tools, I moved a 34 GB project to a second drive, cleared old caches and removed installed packages from 33 idle project copies. Free space went from 0.6 GB to 164 GB.</p></li>
             <li><h4>Still open</h4><p>The disk has had room since. One check failed minutes after the cleanup and four more on December 22, and Windows has warned about memory again. I suspect memory, but I have not confirmed it.</p></li>
           </ol>
         </div>
@@ -137,7 +137,7 @@
     <section id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <h2 id="projects-title">Projects</h2>
-        <p class="note">Built for my own use and for the business I <span class="nowrap">co-own</span>. I decide what each one does, build it with the help of AI coding tools, then test it and keep it running.</p>
+        <p class="note">Built for my own use and for the business I <span class="nowrap">co-own</span>. I decide what each one does, build it with the help of AI coding tools, and test it.</p>
 
         <article class="case">
           <a class="shots" href="https://coastlinedetailing.ca" aria-label="Open the Coastline Detailing PEI website">
@@ -161,7 +161,7 @@
           <div>
             <h3 id="finance">Finance and calendar app</h3>
             <p>My own version of a budgeting app, with school and work shifts in the same calendar. It runs on my own PC, so my finances stay there.</p>
-            <p>The server uses no outside packages at runtime, and 104 automated tests cover it.<span class="screen"> The screens here use sample data.</span></p>
+            <p>The server uses no outside packages at runtime, and more than 100 automated tests cover it.<span class="screen"> The screens here use sample data.</span></p>
             <p class="built">Node.js, React, SQLite</p>
           </div>
         </article>
@@ -199,8 +199,8 @@
         </svg></div>
           <div>
             <h3 id="home-server">Home server</h3>
-            <p>A Debian machine that filters DNS for my network, hosts private search and runs my Docker services. I manage it over SSH.</p>
-            <p>It has fail2ban, automatic security updates, scheduled health checks and backups. I have restored from those backups to prove they work.</p>
+            <p>A Debian machine that runs Pi-hole, private search and my other Docker services. I manage it over SSH.</p>
+            <p>It has fail2ban, automatic security updates, scheduled health checks and backups. A database dump restored from the backups matched the original.</p>
             <p class="built">Debian 13, Docker, Pi-hole, restic</p>
           </div>
         </article>
@@ -211,7 +211,7 @@
           <li id="price-watch"><h4>Price watch</h4><p>Set to check 30 supplier products each day. It keeps the history and alerts my phone when a price drops. 16 automated tests cover it.</p><p class="built">Python, Task Scheduler</p></li>
           <li id="tutor"><h4>Tutor</h4><p>Turns course slides into practice questions and holds back the answer until I have tried.</p><p class="built">Python, JavaScript</p></li>
           <li id="agent-bus"><h4>agent-bus</h4><p>A shared log where automated jobs post their status, so I can see what is running in one place.</p><p class="built">Python, SQLite</p></li>
-          <li><h4>routerd</h4><p>Sends each AI request to the cheapest suitable model, and moves up to a stronger one if it fails.</p><p class="built">HTTP proxy, routing rules</p></li>
+          <li><h4>routerd</h4><p>Built to send each AI request to the cheapest suitable model, and to move up to a stronger one if it fails.</p><p class="built">HTTP proxy, routing rules</p></li>
         </ul>
       </div>
     </section>
@@ -233,7 +233,7 @@
           <div class="bay">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-net"/></svg>Networking</h3>
             <ul>
-              <li><span>DNS filtering with Pi-hole</span><a href="#home-server">Home server</a></li>
+              <li><span>Pi-hole setup</span><a href="#home-server">Home server</a></li>
               <li><span>Remote access with Tailscale</span><a href="#control">Remote control for my PC</a></li>
               <li><span>TCP/IP, DNS and DHCP fundamentals</span><a href="#education">Networking coursework</a></li>
               <li><span>Diagnosis with ping, tracert and nslookup</span></li>
@@ -243,7 +243,7 @@
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lin"/></svg>Linux</h3>
             <ul>
               <li><span>Services, logs and SSH administration</span><a href="#home-server">Home server</a></li>
-              <li><span>Backups and restores with restic</span><a href="#home-server">Home server</a></li>
+              <li><span>Backups with restic</span><a href="#home-server">Home server</a></li>
               <li><span>Apache, MySQL and PHP on Ubuntu Server</span><a href="#education">Coursework</a></li>
               <li><span>Command line and file permissions</span></li>
             </ul>
