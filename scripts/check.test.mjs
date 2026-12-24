@@ -1,16 +1,48 @@
-// Verifies check.mjs passes on the real page and fails on a broken copy.
+// Verifies check.mjs passes on the real page and reports the right failure on broken copies.
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const run = (p) => spawnSync("node", ["scripts/check.mjs", ...(p ? [p] : [])]).status;
-if (run() !== 0) throw new Error("real page should pass");
-const d = mkdtempSync(join(tmpdir(), "chk-"));
-for (const f of ["index.html", "styles.css", "sitemap.xml", "og.png"]) cpSync(f, join(d, f));
-const p = join(d, "index.html");
-writeFileSync(p, readFileSync(p, "utf8").replace('href="#about"', 'href="#nope"'));
-const bad = run(p);
-rmSync(d, { recursive: true });
-if (bad !== 1) throw new Error("broken copy should exit 1");
-console.log("check.test: ok");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const run = (...args) => spawnSync(process.execPath, [join(root, "scripts/check.mjs"), ...args], { encoding: "utf8" });
+const swap = (from, to) => (html) => {
+  if (!html.includes(from)) throw new Error(`fixture text not found: ${from}`);
+  return html.replace(from, to);
+};
+const addBody = (tag) => swap("</main>", `${tag}</main>`);
+
+// [name, page edit, file to delete, expected message (null means it must pass)]
+const cases = [
+  ["valid image", addBody('<img src="og.png" alt="x" width="1" height="1">'), null, null],
+  ["image without alt", addBody('<img src="og.png" width="1" height="1">'), null, "img missing alt"],
+  ["broken anchor", swap('href="#about"', 'href="#nope"'), null, "anchor #nope"],
+  ["missing local file", addBody("<a href='nope.html'>x</a>"), null, "missing local file: nope.html"],
+  ["second h1", addBody("<h1>x</h1>"), null, "expected exactly one h1"],
+  ["placeholder in title", swap("<title>", "<title>[Your Name] "), null, "placeholder text"],
+  ["no canonical", swap('rel="canonical"', 'rel="x"'), null, "canonical link missing"],
+  ["no og:image", swap('property="og:image"', 'property="x"'), null, "og:image missing"],
+  ["og:image file gone", (h) => h, "og.png", "og:image file missing"],
+  ["sitemap gone", (h) => h, "sitemap.xml", "sitemap.xml missing"],
+  ["canonical differs from sitemap", swap('rel="canonical" href="', 'rel="canonical" href="https://x.test/'), null, "sitemap loc"],
+  ["resume link without file", addBody('<a href="resume.pdf">x</a>'), null, "resume.pdf link and file"],
+];
+
+const real = run();
+if (real.status !== 0) throw new Error(`real page should pass: ${real.stderr}`);
+for (const [name, edit, remove, expected] of cases) {
+  const dir = mkdtempSync(join(tmpdir(), "chk-"));
+  try {
+    for (const f of ["index.html", "styles.css", "sitemap.xml", "og.png"]) cpSync(join(root, f), join(dir, f));
+    const page = join(dir, "index.html");
+    writeFileSync(page, edit(readFileSync(page, "utf8")));
+    if (remove) rmSync(join(dir, remove));
+    const { status, stderr } = run(page);
+    const ok = expected === null ? status === 0 : status === 1 && stderr.includes(expected);
+    if (!ok) throw new Error(`${name}: exit ${status}, output: ${stderr}`);
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+}
+console.log(`check.test: ok (${cases.length} cases)`);

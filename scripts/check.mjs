@@ -10,12 +10,13 @@ const html = readFileSync(indexPath, "utf8");
 const errors = [];
 const fail = (m) => errors.push(m);
 
-const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-for (const [, h] of html.matchAll(/href="#([^"]*)"/g)) {
+const ids = new Set([...html.matchAll(/\sid=["']([^"']+)["']/g)].map((m) => m[1]));
+for (const [, h] of html.matchAll(/href=["']#([^"']*)["']/g)) {
   if (h && !ids.has(h)) fail(`anchor #${h} has no matching id`);
 }
 
-for (const [, u] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+for (const [, dq, sq] of html.matchAll(/\s(?:href|src)=(?:"([^"]+)"|'([^']+)')/g)) {
+  const u = dq ?? sq;
   if (/^(#|https?:|mailto:|tel:|data:)/.test(u)) continue;
   if (!existsSync(resolve(dir, u.split(/[?#]/)[0]))) fail(`missing local file: ${u}`);
 }
@@ -25,21 +26,26 @@ if (h1 !== 1) fail(`expected exactly one h1, found ${h1}`);
 
 for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
   for (const a of ["alt", "width", "height"]) {
-    if (!new RegExp(`\s${a}=`).test(tag)) fail(`img missing ${a}: ${tag}`);
+    if (!new RegExp(`\\s${a}=`).test(tag)) fail(`img missing ${a}: ${tag}`);
   }
 }
 
-const body = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<head>[\s\S]*?<\/head>/, "");
-for (const re of [/\[/, /your-/, /20XX/]) {
+const body = html.replace(/<script[\s\S]*?<\/script>/g, "");
+for (const re of [/\[/, /your-/i, /20XX/i, /TODO/, /lorem ipsum/i]) {
   if (re.test(body)) fail(`placeholder text matches ${re}`);
 }
 
 const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 if (!canonical) fail("canonical link missing");
-if (!/<meta property="og:image" content="[^"]+"/.test(html)) fail("og:image missing");
+const ogImage = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+if (!ogImage) fail("og:image missing");
+else if (canonical && ogImage.startsWith(canonical) && !existsSync(resolve(dir, ogImage.slice(canonical.length)))) {
+  fail(`og:image file missing: ${ogImage}`);
+}
 
 const sitemapPath = resolve(dir, "sitemap.xml");
-if (canonical && existsSync(sitemapPath)) {
+if (!existsSync(sitemapPath)) fail("sitemap.xml missing");
+else if (canonical) {
   const loc = readFileSync(sitemapPath, "utf8").match(/<loc>([^<]+)<\/loc>/)?.[1];
   if (loc !== canonical) fail(`sitemap loc (${loc}) != canonical (${canonical})`);
 }

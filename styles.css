@@ -126,6 +126,7 @@ footer p { margin: 0; }
 }
 
 @media print {
+  :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --accent: #000; --border: #999; }
   body { background: #fff; color: #000; font-size: 11pt; line-height: 1.4; }
   .site-header, .skip, .cta { display: none !important; }
   section { break-inside: avoid; padding: .5rem 0 !important; }
