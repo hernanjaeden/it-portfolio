@@ -123,9 +123,9 @@
           </ul>
         </div>
         <div class="incident">
-          <h3>What went wrong in December</h3>
+          <h3 id="full-disk">What went wrong in December</h3>
           <ol>
-            <li><h4>First sign</h4><p>On December 6 the check warned that the PC had 2.7 GB free. Overnight it hit zero, and the app failed most of its checks until the afternoon of December 8.</p></li>
+            <li><h4>First sign</h4><p>On December 6 the check warned that the PC had 2.7 GB free. Overnight it hit zero. Across December 7 and 8, the app failed 33 checks.</p></li>
             <li><h4>It came back</h4><p>The warnings stopped, then returned on December 14. By the next day the disk was full again, so whatever had cleared the first time was not a fix.</p></li>
             <li><h4>The fix</h4><p>I moved a 34 GB project to a second drive, cleared old caches and removed installed packages from 33 idle project copies. Free space went from 0.6 GB to 164 GB.</p></li>
             <li><h4>Since then</h4><p>No low disk warning through December 23. Four checks still failed on December 22, and I have not found out why yet.</p></li>
@@ -145,7 +145,7 @@
             <img class="phone" src="assets/img/coastline-phone.webp" alt="The same page on a phone" width="480" height="1039" loading="lazy">
           </a>
           <div>
-            <h3>Coastline Detailing website</h3>
+            <h3 id="coastline">Coastline Detailing website</h3>
             <p>The live site for the mobile detailing business I <span class="nowrap">co-own</span>. I built and maintain it, including the booking flow.</p>
             <p>A script checks it every hour: that every page loads, that the home page is quick and that the security certificate is not about to expire.</p>
             <p class="built">Next.js, Cloudflare, Python</p>
@@ -159,7 +159,7 @@
             <img class="phone" src="assets/img/finance-phone.webp" alt="The calendar on a phone" width="640" height="1385" loading="lazy">
           </div>
           <div>
-            <h3>Finance and calendar app</h3>
+            <h3 id="finance">Finance and calendar app</h3>
             <p>My own version of a budgeting app, with school and work shifts in the same calendar. It runs on my own PC, so my finances stay there.</p>
             <p>The server uses no outside packages at runtime, and 104 automated tests cover it. The screens here use sample data.</p>
             <p class="built">Node.js, React, SQLite</p>
@@ -172,7 +172,7 @@
             <img class="phone" src="assets/img/control-phone.webp" alt="The same control panel on a phone" width="640" height="1385" loading="lazy">
           </div>
           <div>
-            <h3>Remote control for my PC</h3>
+            <h3 id="control">Remote control for my PC</h3>
             <p>My own take on remote desktop tools, built for a phone. I can see what the PC is doing, lock it, find a file or stop a job from anywhere.</p>
             <p>It is only reachable over my private Tailscale network. It builds on two open source projects, T3 Code and Orca. The screens here use sample data.</p>
             <p class="built">Rust, TypeScript, Tailscale</p>
@@ -198,7 +198,7 @@
           <rect class="mod" x="274" y="318" width="108" height="34" rx="4"/><circle class="led l2" cx="290" cy="335" r="5"/><text class="modt" x="303" y="341">Tutor</text>
         </svg></div>
           <div>
-            <h3>Home server</h3>
+            <h3 id="home-server">Home server</h3>
             <p>A Debian machine that filters DNS for my network, hosts private search and runs my Docker services. I manage it over SSH.</p>
             <p>It has fail2ban, automatic security updates, scheduled health checks and backups. I have restored from those backups to prove they work.</p>
             <p class="built">Debian 13, Docker, Pi-hole, restic</p>
@@ -207,9 +207,10 @@
 
         <h3 class="more">Smaller tools</h3>
         <ul class="tools">
-          <li><h4>Price watch</h4><p>Checks 30 supplier products every day, keeps the history and alerts my phone when a price drops.</p><p class="built">Python, Task Scheduler</p></li>
-          <li><h4>Tutor</h4><p>Turns course slides into practice questions and holds back the answer until I have tried.</p><p class="built">Python, JavaScript</p></li>
-          <li><h4>agent-bus</h4><p>A shared log where automated jobs post their status, so I can see what is running in one place.</p><p class="built">Python, SQLite</p></li>
+          <li class="wide"><h4>Morning test run</h4><div><p>A scheduled job, set for 7:30 each morning, runs the tests for 13 of my projects and lists any that failed. The finance app, Tutor, agent-bus and routerd are all on it.</p><p class="built">Python, Task Scheduler</p></div></li>
+          <li id="price-watch"><h4>Price watch</h4><p>Checks 30 supplier products every day, keeps the history and alerts my phone when a price drops. 16 automated tests cover it.</p><p class="built">Python, Task Scheduler</p></li>
+          <li id="tutor"><h4>Tutor</h4><p>Turns course slides into practice questions and holds back the answer until I have tried.</p><p class="built">Python, JavaScript</p></li>
+          <li id="agent-bus"><h4>agent-bus</h4><p>A shared log where automated jobs post their status, so I can see what is running in one place.</p><p class="built">Python, SQLite</p></li>
           <li><h4>routerd</h4><p>Sends each AI request to the cheapest suitable model, and moves up to a stronger one if it fails.</p><p class="built">HTTP proxy, routing rules</p></li>
         </ul>
       </div>
@@ -218,47 +219,50 @@
     <section id="skills" aria-labelledby="skills-title">
       <div class="wrap">
         <h2 id="skills-title">Skills</h2>
+        <p class="note">Follow a link to see where I used it.</p>
         <div class="panel">
           <div class="bay">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>Windows</h3>
             <ul>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Windows 11 on my own PC</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Hosting my own web apps on it</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Git and GitHub</span></li>
+              <li><span>Windows 11 upkeep and troubleshooting</span><a href="#full-disk">Traced and cleared a full disk</a></li>
+              <li><span>Hosting web apps on a PC</span><a href="#finance">Finance and calendar app</a></li>
+              <li><span>Scheduled jobs</span><a href="#price-watch">Price watch, every day</a></li>
+              <li><span>Git and GitHub</span><a href="https://github.com/hernanjaeden/it-portfolio">The code for this site</a></li>
             </ul>
           </div>
           <div class="bay">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-net"/></svg>Networking</h3>
             <ul>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>TCP/IP, DNS and DHCP fundamentals</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Pi-hole DNS filtering and Tailscale remote access</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Connectivity diagnosis (ping, tracert, nslookup)</span></li>
+              <li><span>DNS filtering with Pi-hole</span><a href="#home-server">Home server</a></li>
+              <li><span>Remote access with Tailscale</span><a href="#control">Remote control for my PC</a></li>
+              <li><span>TCP/IP, DNS and DHCP fundamentals</span><a href="#education">Networking coursework</a></li>
+              <li><span>Diagnosis with ping, tracert and nslookup</span></li>
             </ul>
           </div>
           <div class="bay">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lin"/></svg>Linux</h3>
             <ul>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Command line and file permissions</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Services and logs</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>SSH and remote administration</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Apache, MySQL and PHP on Ubuntu Server (coursework)</span></li>
+              <li><span>Services, logs and SSH administration</span><a href="#home-server">Home server</a></li>
+              <li><span>Backups and restores with restic</span><a href="#home-server">Home server</a></li>
+              <li><span>Apache, MySQL and PHP on Ubuntu Server</span><a href="#education">Coursework</a></li>
+              <li><span>Command line and file permissions</span></li>
             </ul>
           </div>
           <div class="bay">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sup"/></svg>Customer support</h3>
             <ul>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Customer-facing communication</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Quoting, scheduling and <span class="nowrap">follow-up</span></span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Written job records</span></li>
+              <li><span>Quoting, scheduling and <span class="nowrap">follow-up</span></span><a href="#co-owner">Coastline Detailing PEI</a></li>
+              <li><span>Sorting out concerns in person</span><a href="#co-owner">Coastline Detailing PEI</a></li>
+              <li><span>Serving a busy counter</span><a href="#superstore">Real Canadian Superstore</a></li>
             </ul>
           </div>
           <div class="bay">
             <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scr"/></svg>Scripting</h3>
             <ul>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Python</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>JavaScript / Node.js</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>PowerShell and shell scripts</span></li>
-              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>SQLite and automation</span></li>
+              <li><span>Python</span><a href="#price-watch">Price watch</a></li>
+              <li><span>JavaScript and Node.js</span><a href="#finance">Finance and calendar app</a></li>
+              <li><span>SQLite</span><a href="#agent-bus">agent-bus</a></li>
+              <li><span>PowerShell and shell scripts</span></li>
             </ul>
           </div>
         </div>
@@ -269,10 +273,7 @@
       <div class="wrap">
         <h2 id="about-title">About</h2>
         <p class="statement">Something is broken, someone is waiting, and the job is to find the cause calmly and fix it properly.</p>
-        <div class="columns">
-          <p>That's the work I like. I'm a Computer Information Systems student at Holland College, aiming for an IT support, helpdesk or network operations role.</p>
-          <p>Outside class I <span class="nowrap">co-own</span> and help run <strong>Coastline Detailing PEI</strong>, which means I handle customers, scheduling and problem-solving directly. At home I run a Debian server where I build, break and repair services on my own hardware, and write scripts to automate the repetitive parts.</p>
-        </div>
+        <p>That's the work I like. I'm a Computer Information Systems student at Holland College, aiming for an IT support, helpdesk or network operations role. Outside class I <span class="nowrap">co-own</span> and help run Coastline Detailing PEI, so I already deal with customers, schedules and problems directly.</p>
       </div>
     </section>
 
@@ -281,7 +282,7 @@
         <h2 id="exp-title">Experience</h2>
         <ol class="jobs">
           <li>
-            <h3><span class="nowrap">Co-owner,</span> <span class="employer">Coastline Detailing PEI</span></h3>
+            <h3 id="co-owner"><span class="nowrap">Co-owner,</span> <span class="employer">Coastline Detailing PEI</span></h3>
             <p class="meta">PEI, May 2025 to present</p>
             <ul>
               <li>Quote and schedule jobs, deliver the service and follow up with customers.</li>
@@ -290,7 +291,7 @@
             </ul>
           </li>
           <li>
-            <h3>Home Meal Replacement Clerk, <span class="employer">Real Canadian Superstore</span></h3>
+            <h3 id="superstore">Home Meal Replacement Clerk, <span class="employer">Real Canadian Superstore</span></h3>
             <p class="meta">July 2025 to present</p>
             <ul>
               <li>Serve customers at a busy counter, prepare meals and maintain displays.</li>
