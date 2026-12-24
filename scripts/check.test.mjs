@@ -13,7 +13,7 @@ const swap = (from, to) => (html) => {
 };
 const addBody = (tag) => swap("</main>", `${tag}</main>`);
 
-// [name, page edit, file to delete, expected message (null means it must pass)]
+// [name, page edit, file to delete, expected message (null means it must pass), page (index.html unless given)]
 const cases = [
   ["valid image", addBody('<img src="og.png" alt="x" width="1" height="1">'), null, null],
   ["image without alt", addBody('<img src="og.png" width="1" height="1">'), null, "img missing alt"],
@@ -35,15 +35,18 @@ const cases = [
   ["sitemap gone", (h) => h, "sitemap.xml", "sitemap.xml missing"],
   ["canonical differs from sitemap", swap('rel="canonical" href="', 'rel="canonical" href="https://x.test/'), null, "sitemap loc"],
   ["resume link without file", addBody('<a href="resume.pdf">x</a>'), null, "resume.pdf link and file"],
+  ["writeup page", (h) => h, null, null, "full-disk/index.html"],
+  ["writeup missing from sitemap", swap("full-disk/\">\n</head>", "other/\">\n</head>"), null, "sitemap loc", "full-disk/index.html"],
+  ["writeup preview image gone", (h) => h, "og.png", "og:image file missing", "full-disk/index.html"],
 ];
 
 const real = run();
 if (real.status !== 0) throw new Error(`real page should pass: ${real.stderr}`);
-for (const [name, edit, remove, expected] of cases) {
+for (const [name, edit, remove, expected, file = "index.html"] of cases) {
   const dir = mkdtempSync(join(tmpdir(), "chk-"));
   try {
-    for (const f of ["index.html", "styles.css", "sitemap.xml", "og.png", "assets"]) cpSync(join(root, f), join(dir, f), { recursive: true });
-    const page = join(dir, "index.html");
+    for (const f of ["index.html", "styles.css", "sitemap.xml", "og.png", "assets", "full-disk"]) cpSync(join(root, f), join(dir, f), { recursive: true });
+    const page = join(dir, file);
     writeFileSync(page, edit(readFileSync(page, "utf8")));
     if (remove) rmSync(join(dir, remove));
     const { status, stderr } = run(page);

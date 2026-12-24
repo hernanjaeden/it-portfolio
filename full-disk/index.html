@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why a full disk didn't explain my app outage | Jaeden Hernan</title>
+  <meta name="description" content="How I checked my own explanation for two days of failed checks on a home-run finance app, and what the Windows logs showed instead.">
+  <meta property="og:title" content="Why a full disk didn't explain my app outage">
+  <meta property="og:description" content="How I checked my own explanation for two days of failed checks on a home-run finance app, and what the Windows logs showed instead.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hernanjaeden.github.io/it-portfolio/full-disk/">
+  <meta property="og:image" content="https://hernanjaeden.github.io/it-portfolio/og.png">
+  <meta property="og:image:alt" content="Jaeden Hernan, IT support and NOC candidate, Charlottetown PEI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b2a35">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="canonical" href="https://hernanjaeden.github.io/it-portfolio/full-disk/">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav aria-label="Primary">
+      <a class="brand" href="../index.html" aria-label="Jaeden Hernan, home">JH</a>
+      <ul>
+        <li><a href="../index.html#monitoring">Monitoring</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="writeup">
+    <div class="opening">
+      <div class="wrap">
+        <h1>Why a full disk didn't explain my app outage</h1>
+        <p class="lead">Thirty-three checks failed in two days while the disk was running out. Only seven of those checks also found the disk low.</p>
+        <p class="status">Jaeden Hernan, <time datetime="2026-12-24">December 24, 2026</time></p>
+        <figure class="log">
+          <figcaption>The second time the disk ran low, the app kept answering</figcaption>
+          <h3>Failed checks</h3>
+          <div class="days failed" role="img" aria-label="Failed checks per day: 4 on December 6, 24 on December 7, 9 on December 8, 1 on December 15 and 4 on December 22."><i class="none" title="November 16: my log had not started"></i><i class="none" title="November 17: my log had not started"></i><i class="none" title="November 18: my log had not started"></i><i class="none" title="November 19: my log had not started"></i><i class="none" title="November 20: my log had not started"></i><i class="none" title="November 21: my log had not started"></i><i title="November 22: 0 failed checks"></i><i title="November 23: 0 failed checks"></i><i title="November 24: 0 failed checks"></i><i title="November 25: 0 failed checks"></i><i title="November 26: 0 failed checks"></i><i title="November 27: 0 failed checks"></i><i title="November 28: 0 failed checks"></i><i title="November 29: 0 failed checks"></i><i title="November 30: 0 failed checks"></i><i title="December 1: 0 failed checks"></i><i title="December 2: 0 failed checks"></i><i title="December 3: 0 failed checks"></i><i title="December 4: 0 failed checks"></i><i title="December 5: 0 failed checks"></i><i style="--n:4" title="December 6: 4 failed checks"></i><i style="--n:24" title="December 7: 24 failed checks"><b>24</b></i><i style="--n:9" title="December 8: 9 failed checks"></i><i title="December 9: 0 failed checks"></i><i title="December 10: 0 failed checks"></i><i title="December 11: 0 failed checks"></i><i title="December 12: 0 failed checks"></i><i title="December 13: 0 failed checks"></i><i title="December 14: 0 failed checks"></i><i style="--n:1" title="December 15: 1 failed checks"></i><i title="December 16: 0 failed checks"></i><i title="December 17: 0 failed checks"></i><i title="December 18: 0 failed checks"></i><i title="December 19: 0 failed checks"></i><i title="December 20: 0 failed checks"></i><i title="December 21: 0 failed checks"></i><i style="--n:4" title="December 22: 4 failed checks"><b>4</b></i><i title="December 23: 0 failed checks"></i></div>
+          <h3>Low disk readings</h3>
+          <div class="days low" role="img" aria-label="Low disk readings per day: 1 on December 6, 5 on December 7, 3 on December 8, 17 on December 14 and 31 on December 15."><i class="none" title="November 16: my log had not started"></i><i class="none" title="November 17: my log had not started"></i><i class="none" title="November 18: my log had not started"></i><i class="none" title="November 19: my log had not started"></i><i class="none" title="November 20: my log had not started"></i><i class="none" title="November 21: my log had not started"></i><i title="November 22: 0 low disk readings"></i><i title="November 23: 0 low disk readings"></i><i title="November 24: 0 low disk readings"></i><i title="November 25: 0 low disk readings"></i><i title="November 26: 0 low disk readings"></i><i title="November 27: 0 low disk readings"></i><i title="November 28: 0 low disk readings"></i><i title="November 29: 0 low disk readings"></i><i title="November 30: 0 low disk readings"></i><i title="December 1: 0 low disk readings"></i><i title="December 2: 0 low disk readings"></i><i title="December 3: 0 low disk readings"></i><i title="December 4: 0 low disk readings"></i><i title="December 5: 0 low disk readings"></i><i style="--n:1" title="December 6: 1 low disk readings"></i><i style="--n:5" title="December 7: 5 low disk readings"><b>5</b></i><i style="--n:3" title="December 8: 3 low disk readings"></i><i title="December 9: 0 low disk readings"></i><i title="December 10: 0 low disk readings"></i><i title="December 11: 0 low disk readings"></i><i title="December 12: 0 low disk readings"></i><i title="December 13: 0 low disk readings"></i><i style="--n:17" title="December 14: 17 low disk readings"></i><i style="--n:31" title="December 15: 31 low disk readings"><b>31</b></i><i title="December 16: 0 low disk readings"></i><i title="December 17: 0 low disk readings"></i><i title="December 18: 0 low disk readings"></i><i title="December 19: 0 low disk readings"></i><i title="December 20: 0 low disk readings"></i><i title="December 21: 0 low disk readings"></i><i title="December 22: 0 low disk readings"></i><i title="December 23: 0 low disk readings"></i></div>
+          <h3>Low memory warnings from Windows</h3>
+          <div class="days mem" role="img" aria-label="Windows memory warnings per day: 15 on November 16, then 14 on both December 3 and 4, with smaller counts on eight other days."><i style="--n:15" title="November 16: 15 memory warnings"><b>15</b></i><i style="--n:1" title="November 17: 1 memory warnings"></i><i title="November 18: 0 memory warnings"></i><i title="November 19: 0 memory warnings"></i><i title="November 20: 0 memory warnings"></i><i title="November 21: 0 memory warnings"></i><i title="November 22: 0 memory warnings"></i><i title="November 23: 0 memory warnings"></i><i title="November 24: 0 memory warnings"></i><i title="November 25: 0 memory warnings"></i><i title="November 26: 0 memory warnings"></i><i title="November 27: 0 memory warnings"></i><i title="November 28: 0 memory warnings"></i><i title="November 29: 0 memory warnings"></i><i title="November 30: 0 memory warnings"></i><i style="--n:1" title="December 1: 1 memory warnings"></i><i title="December 2: 0 memory warnings"></i><i style="--n:14" title="December 3: 14 memory warnings"><b>14</b></i><i style="--n:14" title="December 4: 14 memory warnings"></i><i style="--n:8" title="December 5: 8 memory warnings"></i><i style="--n:5" title="December 6: 5 memory warnings"></i><i style="--n:1" title="December 7: 1 memory warnings"></i><i title="December 8: 0 memory warnings"></i><i title="December 9: 0 memory warnings"></i><i title="December 10: 0 memory warnings"></i><i style="--n:1" title="December 11: 1 memory warnings"></i><i title="December 12: 0 memory warnings"></i><i title="December 13: 0 memory warnings"></i><i title="December 14: 0 memory warnings"></i><i title="December 15: 0 memory warnings"></i><i title="December 16: 0 memory warnings"></i><i title="December 17: 0 memory warnings"></i><i title="December 18: 0 memory warnings"></i><i title="December 19: 0 memory warnings"></i><i title="December 20: 0 memory warnings"></i><i style="--n:3" title="December 21: 3 memory warnings"></i><i title="December 22: 0 memory warnings"></i><i style="--n:2" title="December 23: 2 memory warnings"></i></div>
+          <div class="axis" aria-hidden="true"><span style="--d:1">Nov 16</span><span style="--d:16">Dec 1</span><span class="wide" style="--d:22">Dec 7</span><span class="wide" style="--d:29">Dec 14</span><span class="last">Dec 23</span></div>
+          <p>One bar per day, all on the same scale. The hatched days are before my log began on November 22. The one failure on December 15 came after I had freed the space.</p>
+          <details>
+            <summary>Show the numbers</summary>
+            <table>
+            <thead><tr><th scope="col">Day</th><th scope="col">Failed checks</th><th scope="col">Low disk</th><th scope="col">Low memory</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Nov 16</th><td>no log</td><td>no log</td><td>15</td></tr>
+            <tr><th scope="row">Nov 17</th><td>no log</td><td>no log</td><td>1</td></tr>
+            <tr><th scope="row">Dec 1</th><td>0</td><td>0</td><td>1</td></tr>
+            <tr><th scope="row">Dec 3</th><td>0</td><td>0</td><td>14</td></tr>
+            <tr><th scope="row">Dec 4</th><td>0</td><td>0</td><td>14</td></tr>
+            <tr><th scope="row">Dec 5</th><td>0</td><td>0</td><td>8</td></tr>
+            <tr><th scope="row">Dec 6</th><td>4</td><td>1</td><td>5</td></tr>
+            <tr><th scope="row">Dec 7</th><td>24</td><td>5</td><td>1</td></tr>
+            <tr><th scope="row">Dec 8</th><td>9</td><td>3</td><td>0</td></tr>
+            <tr><th scope="row">Dec 11</th><td>0</td><td>0</td><td>1</td></tr>
+            <tr><th scope="row">Dec 14</th><td>0</td><td>17</td><td>0</td></tr>
+            <tr><th scope="row">Dec 15</th><td>1</td><td>31</td><td>0</td></tr>
+            <tr><th scope="row">Dec 21</th><td>0</td><td>0</td><td>3</td></tr>
+            <tr><th scope="row">Dec 22</th><td>4</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Dec 23</th><td>0</td><td>0</td><td>2</td></tr>
+            </tbody>
+            </table>
+            <p>Days not listed had none of the three.</p>
+          </details>
+        </figure>
+      </div>
+    </div>
+
+    <article class="wrap">
+      <section>
+        <h2>What I saw first</h2>
+        <div>
+          <p>I run a small finance app on my own Windows PC. Every half hour a script checks that the app answers and that the C: drive has space left, and writes the result to a log.</p>
+          <p>On December 6 at 8:30 p.m. the log showed 2.7 GB free. By 3 a.m. it showed 0.0 GB. Across December 7 and 8, 33 checks failed. At first the full disk looked like the cause.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Counting the runs</h2>
+        <div>
+          <p>I went through the runs one by one, and the count didn't fit. Only seven of the 33 failed checks also found the disk low. On December 14 and 15 the disk ran low again, down to zero at one point, and all 48 checks that reported it still got an answer from the app.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What Windows had logged</h2>
+        <div>
+          <p>The Windows System log on that PC goes back to November 4. It had low memory warnings on November 16, three weeks before my first disk warning, and on five of the first six days of December. On December 7 it recorded that virtual memory was too low. That afternoon one run of my check crashed, with the code Windows uses when it runs out of virtual memory.</p>
+          <p>My log also records how long each check took. A normal one finishes in under a second. On December 7, half of them took close to three minutes or longer, and the script gives up on the app after 21 seconds at most. Most of that wait came from somewhere other than the app, which makes me think the whole PC was stalling.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Fixing the disk anyway</h2>
+        <div>
+          <p>On December 15 I moved a 34 GB project to a second drive, cleared old caches and deleted the installed packages from 33 project copies I wasn't using. Free space went from 0.6 GB to 164 GB, and there have been no low disk warnings since.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Still open</h2>
+        <div>
+          <p>I now suspect memory, but I haven't confirmed it, because the check never recorded how much was free. On seven other days Windows warned about memory and none of my checks failed.</p>
+          <p>Four more checks failed on December 22 and three on the morning of December 24, all with plenty of disk space. I have since changed the check so that a failure also records free memory, which gives me a number to compare the next time it happens.</p>
+          <p class="aside">I used AI tools to search the logs and draft this page.</p>
+          <p class="cta"><a class="btn" href="../index.html#monitoring">See the rest of my monitoring</a></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer><div class="wrap"><p>&copy; Jaeden Hernan</p></div></footer>
+</body>
+</html>

@@ -85,7 +85,7 @@ section { padding-block: var(--s5); }
 .incident { margin-top: var(--s5); }
 .incident > h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: var(--s3); }
 .incident ol { list-style: none; padding: 0; display: grid; gap: var(--s3) var(--s4); }
-.incident p { margin: 0; }
+.incident li p { margin: 0; }
 h4 { margin: 0 0 var(--s1); font-size: 1.2rem; line-height: 1.2; font-weight: 750; font-stretch: 108%; }
 .incident h4 { color: var(--accent); }
 
@@ -170,6 +170,39 @@ a.shots:hover .phone { transform: translateY(-10px); }
 .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
 .nowrap { white-space: nowrap; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+/* Writeup page: the chart opens it, then headings sit beside the text on wide screens */
+.opening { background: var(--deep); color: var(--on-deep); padding-block: clamp(2rem, 5vw, 4rem) var(--s5); }
+.opening h1 { font-size: clamp(2.3rem, 5.6vw, 4.4rem); font-stretch: 112%; font-weight: 850; line-height: 1; letter-spacing: -.03em; max-width: 17ch; text-wrap: balance; margin-bottom: var(--s3); }
+.opening .lead { max-width: 38ch; }
+.log { margin: var(--s4) 0 0; background: #071d25; border: 1px solid var(--deep-line); border-radius: var(--r2); padding: var(--s3); }
+.log figcaption { font-size: var(--h3); font-weight: 750; line-height: 1.2; }
+.log h3 { font-size: var(--body); font-weight: 650; margin: var(--s3) 0 0; }
+.log p { color: var(--on-deep-muted); margin: var(--s2) 0 0; max-width: 70ch; }
+.days, .axis { display: grid; grid-template-columns: repeat(38, minmax(0, 1fr)); gap: 2px; }
+.days { height: 8rem; padding-top: 1.5rem; border-bottom: 1px solid var(--deep-line); }
+.days i { position: relative; font-style: normal; }
+.days i::before { content: ""; position: absolute; inset: auto 0 0; margin-inline: auto; max-width: 24px; height: calc(var(--n, 0) / 32 * 100%); background: var(--c); border-radius: 4px 4px 0 0; }
+.days i:hover { background: rgb(255 255 255 / .08); }
+.days b { position: absolute; left: 50%; bottom: calc(var(--n) / 32 * 100% + .15rem); translate: -50%; font-size: .875rem; line-height: 1.3; }
+.days .none { background: repeating-linear-gradient(135deg, var(--deep-2) 0 2px, transparent 2px 6px); }
+.failed { --c: var(--down); }
+.low { --c: var(--accent); }
+.mem { --c: #6fb1ff; }
+.axis { grid-auto-flow: column; color: var(--on-deep-muted); font-size: .875rem; padding-top: .35rem; }
+.axis span { grid-area: 1 / var(--d); white-space: nowrap; width: 0; }
+.axis .last { grid-area: 1 / 38; justify-self: end; direction: rtl; }
+.axis .wide { display: none; }
+.log details { margin-top: var(--s2); }
+.log summary { cursor: pointer; font-weight: 650; min-height: 44px; display: list-item; padding-block: .6rem; }
+.log table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--small); }
+.log th, .log td { text-align: right; padding: .4rem 0 .4rem clamp(.6rem, 3vw, 1rem); border-bottom: 1px solid var(--deep-line); font-weight: 400; vertical-align: bottom; }
+.log th:first-child { text-align: left; padding-left: 0; white-space: nowrap; }
+.writeup article { padding-block: var(--s4) var(--s5); }
+.writeup article section { padding-block: var(--s3); }
+.writeup article h2 { font-size: var(--h3); line-height: 1.2; margin-bottom: var(--s2); }
+.writeup article p { font-size: 1.15rem; line-height: 1.6; max-width: 62ch; }
+.writeup article .aside { color: var(--muted); font-size: var(--small); }
+
 footer { background: var(--deep); color: var(--on-deep-muted); padding-block: var(--s3); font-size: var(--small); }
 footer p { margin: 0; }
 
@@ -180,12 +213,15 @@ footer p { margin: 0; }
   .bay { grid-template-columns: 15rem 1fr; }
   .ports { grid-template-columns: repeat(16, minmax(0, 1fr)); }
   .ports li { white-space: nowrap; }
+  .axis .wide { display: block; }
   .incident ol, .tools { grid-template-columns: 1fr 1fr; }
   .tools .wide { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
   .jobs { grid-template-columns: 1fr 1fr; }
   .jobs > li { padding: var(--s4); }
 }
 @media (min-width: 60rem) {
+  .writeup article section { display: grid; grid-template-columns: 18rem 1fr; gap: var(--s4); border-top: 1px solid var(--border); }
+  .writeup article section:first-child { border-top: 0; }
   /* The rule between a skill and its proof is the cable; a skill with no link gets none */
   .bay li { display: flex; align-items: center; gap: var(--s2); min-height: 44px; padding-block: 0; }
   .bay li a { flex: 1; gap: var(--s2); }
@@ -248,4 +284,9 @@ footer p { margin: 0; }
   .note { margin-top: 0; }
   .case .btn { min-height: 0; padding: 0; border: 0; }
   .links a::after, .case .btn::after, .bay li a[href^="http"]::after { content: "(" attr(href) ")"; font-size: .85em; margin-left: .5em; }
+  .opening h1 { font-size: 22pt; }
+  .log { background: none; color: #000; border: 0; padding: 0; }
+  .days { --c: #000; height: 4rem; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .log details { display: none; }
+  .writeup article p { font-size: 10.5pt; }
 }
