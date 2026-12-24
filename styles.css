@@ -6,7 +6,7 @@
 :root {
   --bg: #eaf0f1; --surface: #fff; --ink: #0c2129; --muted: #435c66; --border: #b9c8cd;
   --deep: #0b2a35; --deep-2: #143c4a; --deep-line: #3d6675; --on-deep: #f2f7f8; --on-deep-muted: #a9c4cd;
-  --accent: #ffc91f; --accent-ink: #0c2129; --live: #5fe3a1;
+  --accent: #ffc91f; --accent-ink: #0c2129; --live: #5fe3a1; --down: #ff7a66;
   --small: .95rem; --body: 1.0625rem; --h3: 1.4rem; --h2: clamp(2.25rem, 5vw, 3.75rem); --h1: clamp(3.25rem, 8.4vw, 6.25rem);
   --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: clamp(3.5rem, 7vw, 6rem);
   --r1: 4px; --r2: 10px;
@@ -54,18 +54,44 @@ section { padding-block: var(--s5); }
 .btn.primary:hover { background: #ffdc6b; border-color: #ffdc6b; }
 #projects .btn:hover { background: var(--deep); color: var(--on-deep); }
 
-/* Hero */
-.hero { background: var(--deep); color: var(--on-deep); padding-block: clamp(2rem, 5vw, 4rem) var(--s5); }
+/* Hero: finished work leads, running off the right edge on wide screens */
+.hero { background: var(--deep); color: var(--on-deep); padding-block: clamp(2rem, 5vw, 4rem) var(--s5); overflow: clip; }
 .hero .wrap { display: grid; gap: var(--s4); align-items: center; }
 .hero h1 { font-size: var(--h1); font-stretch: 122%; font-weight: 850; line-height: .92; letter-spacing: -.035em; margin-bottom: var(--s3); }
-.lead { font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.45; max-width: 34ch; }
-.status { color: var(--on-deep-muted); max-width: 40ch; }
+.lead { font-size: clamp(1.35rem, 2.3vw, 1.8rem); line-height: 1.3; font-weight: 600; max-width: 26ch; }
+.status { color: var(--on-deep-muted); max-width: 42ch; }
+.wall { position: relative; aspect-ratio: 10 / 8.4; }
+.wall img { position: absolute; height: auto; border-radius: var(--r2); border: 1px solid var(--deep-line); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .8); }
+.w1 { width: 78%; right: 0; top: 0; }
+.w2 { width: 80%; left: 0; bottom: 6%; }
+.w3 { width: 25%; right: 3%; bottom: 0; }
 
-/* Drawn network: shared by the hero map and the project diagrams */
+/* Monitoring: one port per day of the log */
+#monitoring { background: var(--deep-2); color: var(--on-deep); }
+#monitoring h2 { margin-bottom: var(--s3); }
+#monitoring .note { color: var(--on-deep); margin: 0 0 var(--s4); max-width: 62ch; }
+.patch { background: #071d25; border: 1px solid var(--deep-line); border-radius: var(--r2); padding: var(--s3); }
+.ports { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--s2) clamp(.3rem, 1vw, .9rem); }
+.ports li { position: relative; text-align: center; font-size: .875rem; line-height: 1.5; color: var(--on-deep-muted); font-variant-numeric: tabular-nums; }
+.ports svg { width: 100%; height: auto; }
+.ports b { position: absolute; inset: 0 0 auto; aspect-ratio: 32 / 28; display: grid; place-items: center; color: var(--accent-ink); font-size: clamp(.875rem, 1.6vw, 1.25rem); font-weight: 850; }
+.key svg { width: 1.75rem; height: 1.55rem; flex: none; }
+.ok { --plug: var(--deep-line); }
+/* A problem day fills the whole port, so its count stays readable on a phone */
+.disk { --shell: var(--accent); --plug: transparent; --pins: transparent; } .down { --shell: var(--down); --plug: transparent; --pins: transparent; }
+.ports .disk, .ports .down { color: var(--on-deep); font-weight: 700; }
+.key { list-style: none; padding: var(--s3) 0 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
+.key li { display: flex; align-items: center; gap: .6rem; }
+.incident { margin-top: var(--s5); }
+.incident > h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: var(--s3); }
+.incident ol { list-style: none; padding: 0; display: grid; gap: var(--s3) var(--s4); }
+.incident p { margin: 0; }
+h4 { margin: 0 0 var(--s1); font-size: 1.2rem; line-height: 1.2; font-weight: 750; font-stretch: 108%; }
+.incident h4 { color: var(--accent); }
+
+/* Drawn network: the home server map */
 .topology { width: 100%; max-width: 34rem; margin-inline: auto; overflow: visible; }
 .cable { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; }
-.packet { fill: none; stroke: var(--on-deep); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 5 200; stroke-dashoffset: 6; opacity: 0; }
-.spare { fill: none; stroke: var(--muted); stroke-width: 3; stroke-dasharray: 6 6; }
 .stand { fill: none; stroke: var(--deep-line); stroke-width: 8; stroke-linecap: round; }
 .k { fill: var(--deep-2); stroke: var(--deep-line); stroke-width: 1.5; }
 .mod { fill: var(--deep); }
@@ -73,9 +99,9 @@ section { padding-block: var(--s5); }
 .sub { fill: var(--on-deep-muted); font-size: 16px; }
 .modt { fill: var(--on-deep); font-size: 16px; }
 .led { fill: var(--live); }
-.shell { fill: #071d25; stroke: var(--deep-line); stroke-width: 1.5; }
-.hole { fill: var(--accent); }
-.pins { stroke: var(--deep); stroke-width: 1.5; }
+.shell { fill: var(--shell, #071d25); stroke: var(--shell, var(--deep-line)); stroke-width: 1.5; }
+.hole { fill: var(--plug, var(--accent)); }
+.pins { stroke: var(--pins, var(--deep)); stroke-width: 1.5; }
 
 /* About */
 #about { padding-block: clamp(4.5rem, 10vw, 9rem); background: var(--accent); color: var(--accent-ink); }
@@ -95,29 +121,20 @@ section { padding-block: var(--s5); }
 
 /* Projects */
 .note { color: var(--muted); font-size: 1.2rem; margin-top: calc(var(--s2) * -1); }
-.feature { display: grid; gap: var(--s4); margin-block: var(--s4) var(--s5); }
-.feature h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.08; }
+.case { display: grid; gap: var(--s4); margin-block: var(--s4) var(--s5); }
+.case h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.08; margin-bottom: var(--s2); }
 .shots { position: relative; padding: 0 0 8% 0; }
 .shots img { height: auto; border-radius: var(--r2); box-shadow: 0 18px 40px -20px rgb(11 42 53 / .55); transition: transform .5s var(--ease); }
 .desk { width: 93%; }
 .shots .phone { position: absolute; right: 0; bottom: 0; width: 23%; border: 4px solid var(--deep); }
-.shots:hover .desk { transform: translateY(-3px); }
-.shots:hover .phone { transform: translateY(-10px); }
+a.shots:hover .desk { transform: translateY(-3px); }
+a.shots:hover .phone { transform: translateY(-10px); }
 .built { color: var(--muted); font-size: var(--small); font-weight: 600; }
-.work { list-style: none; padding: 0; }
-.work > li { --rail: 3.25rem; position: relative; display: grid; gap: var(--s3); padding: var(--s4) 0 var(--s4) var(--rail); }
-.work > li + li::after { content: ""; position: absolute; top: 0; left: var(--rail); right: 0; border-top: 2px solid var(--ink); }
-/* One trunk cable runs behind every port; it starts and ends at the first and last port */
-.work > li::before { content: ""; position: absolute; left: 1rem; top: 0; bottom: 0; width: 6px; background: var(--accent); transform-origin: top; }
-.work > li:first-child::before { top: 3.25rem; border-radius: 3px 3px 0 0; }
-.work > li:last-child::before { bottom: auto; height: 3.25rem; }
-.port { position: absolute; left: 0; top: calc(var(--s4) - .1rem); width: 2.375rem; height: 2.08rem; }
-.work p:last-child { margin: 0; }
-.diagram { width: 100%; max-width: 27rem; overflow: visible; }
-.diagram .b { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
-.diagram .bt { fill: var(--ink); font-size: 16px; font-weight: 600; }
-.diagram .k { fill: var(--deep); stroke: var(--deep); }
-.diagram .kt { font-size: 16px; }
+.rack { background: var(--deep); border-radius: var(--r2); padding: clamp(1rem, 3vw, 2.5rem); }
+.more { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: var(--s3); }
+.tools { list-style: none; padding: 0; display: grid; gap: 0 var(--s4); }
+.tools li { border-top: 2px solid var(--ink); padding-block: var(--s2) var(--s3); }
+.tools p { margin-bottom: var(--s1); }
 
 /* Experience and education */
 #experience { background: var(--surface); }
@@ -163,40 +180,37 @@ footer p { margin: 0; }
   .site-header ul { display: flex; gap: var(--s3); }
   .columns { grid-template-columns: 2fr 3fr; }
   .bay { grid-template-columns: 13rem 1fr; }
-  .work > li { --rail: 5rem; }
+  .ports { grid-template-columns: repeat(16, minmax(0, 1fr)); }
+  .ports li { white-space: nowrap; }
+  .incident ol, .tools { grid-template-columns: 1fr 1fr; }
   .jobs { grid-template-columns: 1fr 1fr; }
   .jobs > li { padding: var(--s4); }
 }
 @media (min-width: 64rem) {
-  .hero .wrap { grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
-  .work > li { grid-template-columns: 1fr minmax(18rem, 27rem); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .work > li > div { align-self: start; }
+  .hero .wrap { grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 4vw, 4rem); }
+  .hero h1 { font-size: clamp(4rem, 6.6vw, 5.75rem); }
+  .wall { margin-right: calc((min(100vw - 2.5rem, 76rem) - 100vw) / 2 - 1.5rem); }
+  .incident ol { grid-template-columns: repeat(4, 1fr); }
   #education .wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 5vw, 5rem); }
   #contact .wrap { position: relative; }
   .plug { position: absolute; right: 0; top: 0; width: 17rem; margin: 0; }
-  .topology { max-height: calc(100svh - 9rem); min-height: 30rem; }
-  .feature { grid-template-columns: 1.9fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+  .case { grid-template-columns: 1.9fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+  .case.flip { grid-template-columns: 1fr 1.9fr; }
+  .case.flip > :first-child { order: 1; }
+  .case.server { grid-template-columns: 1fr 1fr; }
 }
 
-/* Motion: cables plug in once, a packet crosses twice, then everything rests */
+/* Motion: cables draw in as the map arrives, faults light up on the panel, the contact plug seats */
 @media (prefers-reduced-motion: no-preference) {
-  .topology .cable { animation: draw 1s .15s var(--ease) backwards; }
-  .topology .packet { animation: packet 1.5s 1.2s linear 2; }
-  .topology .led { animation: light .3s backwards; }
-  .l0 { animation-delay: 1s !important; } .l1 { animation-delay: 1.15s !important; }
-  .l2 { animation-delay: 1.3s !important; } .l3 { animation-delay: 1.45s !important; }
   @supports (animation-timeline: view()) {
-    .diagram .cable { animation: draw linear backwards; animation-timeline: view(); animation-range: entry 40% cover 40%; }
-    /* Each segment starts exactly where the one above ends, so the drawn tip stays on one line of the screen */
-    .work > li::before { animation: run linear backwards; animation-timeline: view(); animation-range: entry-crossing 35vh entry-crossing calc(100% + 35vh); }
+    .topology .cable { animation: draw linear backwards; animation-timeline: view(); animation-range: entry 40% cover 45%; }
+    .ports .disk, .ports .down { animation: light linear backwards; animation-timeline: view(); animation-range: entry 100% cover 40%; }
     .cord { animation: plug-in var(--ease) backwards; animation-timeline: view(); animation-range: entry 60% cover 45%; }
   }
 }
 @keyframes draw { from { stroke-dashoffset: 1; } }
-@keyframes packet { from { stroke-dashoffset: 6; opacity: 1; } to { stroke-dashoffset: -100; opacity: 1; } }
-@keyframes run { from { transform: scaleY(0); } }
 @keyframes plug-in { from { transform: translateY(110px); } }
-@keyframes light { from { fill: var(--deep-line); } }
+@keyframes light { from { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -205,18 +219,22 @@ footer p { margin: 0; }
 @media print {
   :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #333; --deep: #fff; --on-deep: #000; --on-deep-muted: #333; --accent: #fff; --accent-ink: #000; --s5: .75rem; --s4: .6rem; --h1: 26pt; --h2: 16pt; --h3: 12pt; }
   body { font-size: 10.5pt; line-height: 1.4; }
-  .site-header, .skip, .cta, .topology, .plug, .diagram, .jack, .icon, .shots, .work > li::before, .jobs .meta::before { display: none !important; }
-  .statement, .diploma h3, .jobs h3, .feature h3 { font-size: 13pt; }
+  .site-header, .skip, .cta, .wall, .patch, .rack, .plug, .jack, .icon, .shots, .screen, .jobs .meta::before { display: none !important; }
+  .statement, .diploma h3, .jobs h3, .case h3, .more, .incident > h3 { font-size: 13pt; }
   .email a { font-size: 13pt; }
-  .hero .wrap, .feature, .work > li { display: block; }
-  .bay, .work > li, .jobs > li { break-inside: avoid; }
+  .hero .wrap, .case { display: block; }
+  .case { margin-block: .6rem; }
+  .incident ol, .tools { grid-template-columns: 1fr 1fr; }
+  .incident { margin-top: .5rem; }
+  .incident h4 { color: var(--ink); }
+  #monitoring { background: none; }
+  h2, h3, h4 { break-after: avoid; }
+  .bay, .case, .tools li, .jobs > li { break-inside: avoid; }
   .hero, #about, section { padding-block: .5rem; }
   .panel, .jobs > li { padding: 0; }
   .jobs h3, .jobs .meta { margin-bottom: .3rem; }
   .jobs li li::marker { color: var(--ink); }
-  .work > li { padding: .5rem 0; }
-  .work > li + li::after { left: 0; }
   .note { margin-top: 0; }
-  .feature .btn { min-height: 0; padding: 0; border: 0; }
-  .links a::after, .feature .btn::after { content: "(" attr(href) ")"; font-size: .85em; margin-left: .5em; }
+  .case .btn { min-height: 0; padding: 0; border: 0; }
+  .links a::after, .case .btn::after { content: "(" attr(href) ")"; font-size: .85em; margin-left: .5em; }
 }
