@@ -12,6 +12,15 @@ Open `index.html` in a browser, or serve the folder:
 python -m http.server 8000   # then visit http://localhost:8000
 ```
 
+## Checks
+
+```bash
+node scripts/check.mjs        # anchors, local files, one h1, img attrs, placeholders, SEO tags, sitemap
+node scripts/check.test.mjs   # confirms the check fails on a broken copy
+```
+
+Node stdlib only; exit code 0 on pass.
+
 ## Deploy
 
 All options are free and serve the folder as-is.
