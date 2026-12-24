@@ -2,7 +2,9 @@
 
 A single-page, plain HTML + CSS portfolio. No build step, no JavaScript, no dependencies.
 
-Files: `index.html`, `styles.css`, `og.png`, `robots.txt`, `sitemap.xml`; checks in `scripts/`.
+Files: `index.html`, `styles.css`, `og.png`, `robots.txt`, `sitemap.xml`; font, favicon and screenshots in `assets/`; checks in `scripts/`.
+
+The Archivo font is self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`). Category icons are from [Lucide](https://lucide.dev) (ISC). The network map and project diagrams are inline SVG.
 
 ## Preview locally
 
@@ -34,8 +36,8 @@ All options are free and serve the folder as-is.
 
 **Cloudflare Pages** — connect the repo, framework preset "None", build command empty, output directory `/`.
 
-**Any web host** — upload `index.html`, `styles.css`, `og.png`, `robots.txt` and `sitemap.xml` to the web root.
+**Any web host** — upload `index.html`, `styles.css`, `og.png`, `robots.txt`, `sitemap.xml` and the `assets` folder to the web root.
 
 ## Accessibility notes
 
-Semantic landmarks, skip link, visible focus styles, one `h1` with ordered headings, AA-contrast colours, 44px tap targets, and `prefers-reduced-motion` respected.
+Semantic landmarks, skip link, visible focus styles, one `h1` with ordered headings, AA-contrast colours, 44px tap targets, and `prefers-reduced-motion` respected. The hero map has a text description; decorative diagrams are hidden from screen readers. Animations run once and stop.

@@ -12,7 +12,10 @@
   <meta property="og:image" content="https://hernanjaeden.github.io/it-portfolio/og.png">
   <meta property="og:image:alt" content="Jaeden Hernan, IT support and NOC candidate, Charlottetown PEI">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b2a35">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%234cc2ff%22/><text x=%2216%22 y=%2222%22 font-size=%2214%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 fill=%22%2304202e%22>JH</text></svg>">
   <link rel="canonical" href="https://hernanjaeden.github.io/it-portfolio/">
@@ -46,73 +49,107 @@
     </nav>
   </header>
 
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="jack" viewBox="0 0 32 28"><rect class="shell" x="1" y="1" width="30" height="26" rx="3"/><path class="hole" d="M6 6H26V18H21V22H11V18H6Z"/><path class="pins" d="M10 6V11M14 6V11M18 6V11M22 6V11"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol>
+    <symbol id="i-net" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></symbol>
+    <symbol id="i-lin" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol>
+    <symbol id="i-sup" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /> <path d="M21 16v2a4 4 0 0 1-4 4h-5" /></symbol>
+    <symbol id="i-scr" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2" /> <path d="M11 13h4" /> <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></symbol>
+  </svg>
+
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap">
-        <p class="eyebrow">Charlottetown, PEI · Open to IT Support / Helpdesk / NOC</p>
-        <h1 id="hero-title">Jaeden Hernan</h1>
-        <p class="lead">Computer Information Systems student who fixes real problems: for customers, on a home network, and in code.</p>
-        <p class="cta">
-          <a class="btn primary" href="#contact">Get in touch</a>
-          <a class="btn" href="#projects">See my projects</a>
-        </p>
+        <div class="intro">
+          <h1 id="hero-title">Jaeden Hernan</h1>
+          <p class="lead">Computer Information Systems student who fixes real problems: for customers, on a home network, and in code.</p>
+          <p class="status">Open to IT support, helpdesk and NOC work in Charlottetown, PEI</p>
+          <p class="cta">
+            <a class="btn primary" href="#contact">Get in touch</a>
+            <a class="btn" href="#projects">See my projects</a>
+          </p>
+        </div>
+        <svg class="topology" viewBox="0 0 400 500" role="img" aria-labelledby="topo-title">
+          <title id="topo-title">Map of my home setup: Tailscale remote access reaches the home network, which connects a Debian 13 server running Docker services, Pi-hole, private search and restic backups, and a Windows 11 PC hosting my Tutor app.</title>
+          <path class="cable" pathLength="1" d="M200 66V120"/>
+          <path class="cable" pathLength="1" d="M222 160V196C222 226 122 208 122 250"/>
+          <path class="cable" pathLength="1" d="M298 160V196C298 226 328 212 328 250"/>
+          <path class="packet" pathLength="100" d="M200 66V120"/>
+          <path class="packet" pathLength="100" d="M222 160V196C222 226 122 208 122 250"/>
+          <path class="packet" pathLength="100" d="M298 160V196C298 226 328 212 328 250"/>
+          <rect class="k" x="90" y="6" width="220" height="60" rx="8"/>
+          <text class="kt" x="200" y="31" text-anchor="middle">Remote access</text><text class="sub" x="200" y="53" text-anchor="middle">Tailscale</text>
+          <rect class="k" x="28" y="120" width="344" height="62" rx="8"/>
+          <text class="kt" x="46" y="157">Home network</text><use href="#jack" x="206" y="138" width="32" height="28"/><use href="#jack" x="244" y="138" width="32" height="28"/><use href="#jack" x="282" y="138" width="32" height="28"/><use href="#jack" x="320" y="138" width="32" height="28"/>
+          <rect class="k" x="6" y="250" width="232" height="244" rx="8"/>
+          <text class="kt" x="24" y="280">Home server</text><text class="sub" x="24" y="302">Debian 13</text>
+          <rect class="mod" x="20" y="318" width="204" height="34" rx="4"/><circle class="led l0" cx="38" cy="335" r="5"/><text class="modt" x="54" y="341">Docker services</text><rect class="mod" x="20" y="360" width="204" height="34" rx="4"/><circle class="led l1" cx="38" cy="377" r="5"/><text class="modt" x="54" y="383">Pi-hole DNS filter</text><rect class="mod" x="20" y="402" width="204" height="34" rx="4"/><circle class="led l2" cx="38" cy="419" r="5"/><text class="modt" x="54" y="425">Private search</text><rect class="mod" x="20" y="444" width="204" height="34" rx="4"/><circle class="led l3" cx="38" cy="461" r="5"/><text class="modt" x="54" y="467">restic backups</text>
+          <path class="stand" d="M328 404V436M296 438H360"/>
+          <rect class="k" x="262" y="250" width="132" height="154" rx="8"/>
+          <text class="kt" x="278" y="280">My PC</text><text class="sub" x="278" y="302">Windows 11</text>
+          <rect class="mod" x="274" y="318" width="108" height="34" rx="4"/><circle class="led l2" cx="290" cy="335" r="5"/><text class="modt" x="303" y="341">Tutor</text>
+        </svg>
       </div>
     </section>
 
     <section id="about" aria-labelledby="about-title">
       <div class="wrap">
         <h2 id="about-title">About</h2>
-        <p>I'm a Computer Information Systems student at Holland College, aiming for an IT support, helpdesk or network operations role. I like the work where something is broken, someone is waiting, and the job is to find the cause calmly and fix it properly.</p>
-        <p>Outside class I co-own and help run <strong>Coastline Detailing PEI</strong>, which means I handle customers, scheduling and problem-solving directly. At home I run a Debian server where I build, break and repair services on my own hardware, and write scripts to automate the repetitive parts.</p>
+        <p class="statement">Something is broken, someone is waiting, and the job is to find the cause calmly and fix it properly.</p>
+        <div class="columns">
+          <p>That's the work I like. I'm a Computer Information Systems student at Holland College, aiming for an IT support, helpdesk or network operations role.</p>
+          <p>Outside class I co-own and help run <strong>Coastline Detailing PEI</strong>, which means I handle customers, scheduling and problem-solving directly. At home I run a Debian server where I build, break and repair services on my own hardware, and write scripts to automate the repetitive parts.</p>
+        </div>
       </div>
     </section>
 
     <section id="skills" aria-labelledby="skills-title">
       <div class="wrap">
         <h2 id="skills-title">Skills</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Windows</h3>
+        <div class="panel">
+          <div class="bay">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>Windows</h3>
             <ul>
-              <li>Windows 11 on my own PC</li>
-              <li>Hosting my own web apps on it</li>
-              <li>Git and GitHub</li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Windows 11 on my own PC</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Hosting my own web apps on it</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Git and GitHub</span></li>
             </ul>
-          </article>
-          <article class="card">
-            <h3>Networking</h3>
+          </div>
+          <div class="bay">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-net"/></svg>Networking</h3>
             <ul>
-              <li>TCP/IP, DNS and DHCP fundamentals</li>
-              <li>Pi-hole DNS filtering and Tailscale remote access</li>
-              <li>Connectivity diagnosis (ping, tracert, nslookup)</li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>TCP/IP, DNS and DHCP fundamentals</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Pi-hole DNS filtering and Tailscale remote access</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Connectivity diagnosis (ping, tracert, nslookup)</span></li>
             </ul>
-          </article>
-          <article class="card">
-            <h3>Linux</h3>
+          </div>
+          <div class="bay">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lin"/></svg>Linux</h3>
             <ul>
-              <li>Command line and file permissions</li>
-              <li>Services and logs</li>
-              <li>SSH and remote administration</li>
-              <li>Apache, MySQL and PHP on Ubuntu Server (coursework)</li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Command line and file permissions</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Services and logs</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>SSH and remote administration</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Apache, MySQL and PHP on Ubuntu Server (coursework)</span></li>
             </ul>
-          </article>
-          <article class="card">
-            <h3>Customer support</h3>
+          </div>
+          <div class="bay">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sup"/></svg>Customer support</h3>
             <ul>
-              <li>Customer-facing communication</li>
-              <li>Quoting, scheduling and follow-up</li>
-              <li>Written job records</li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Customer-facing communication</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Quoting, scheduling and follow‑up</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Written job records</span></li>
             </ul>
-          </article>
-          <article class="card">
-            <h3>Scripting</h3>
+          </div>
+          <div class="bay">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scr"/></svg>Scripting</h3>
             <ul>
-              <li>Python</li>
-              <li>JavaScript / Node.js</li>
-              <li>PowerShell and shell scripts</li>
-              <li>SQLite and automation</li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>Python</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>JavaScript / Node.js</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>PowerShell and shell scripts</span></li>
+              <li><svg class="jack" viewBox="0 0 32 28" aria-hidden="true"><use href="#jack"/></svg><span>SQLite and automation</span></li>
             </ul>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -121,49 +158,70 @@
       <div class="wrap">
         <h2 id="projects-title">Projects</h2>
         <p class="note">Self-directed projects I built and run myself.</p>
-        <div class="grid">
-          <article class="card">
-            <h3>Home server</h3>
-            <p>A Debian 13 machine I run at home. It hosts Docker services, Pi-hole DNS filtering and private search, with fail2ban, automatic security updates, scheduled health checks and restic backups with a tested restore.</p>
-            <p class="tags"><span>Debian</span><span>Docker</span><span>Pi-hole</span><span>restic</span></p>
-          </article>
-          <article class="card">
-            <h3>Hernan: personal finance app</h3>
-            <p>A single-user app combining personal finance, a merged calendar (school and work shifts) and a dashboard. Node server with no runtime dependencies, React front end, SQLite storage.</p>
-            <p class="tags"><span>Node.js</span><span>React</span><span>SQLite</span></p>
-          </article>
-          <article class="card">
-            <h3>Tutor app</h3>
-            <p>A study app that ingests course slide decks, serves practice questions and withholds answers until you've attempted them. It logs every attempt so progress can be measured.</p>
-            <p class="tags"><span>Python</span><span>JavaScript</span></p>
-          </article>
-          <article class="card">
-            <h3>agent-bus</h3>
-            <p>An append-only SQLite log that lets automated agents on one machine post status and read updates. It gives live visibility into running jobs without per-message cost.</p>
-            <p class="tags"><span>Python</span><span>SQLite</span><span>CLI</span></p>
-          </article>
-          <article class="card">
+        <article class="feature">
+          <a class="shots" href="https://coastlinedetailing.ca" aria-label="Open the Coastline Detailing PEI website">
+            <img class="desk" src="assets/img/coastline-desk.webp" alt="Coastline Detailing PEI home page on a desktop screen" width="1280" height="800" loading="lazy">
+            <img class="phone" src="assets/img/coastline-phone.webp" alt="The same page on a phone" width="480" height="1039" loading="lazy">
+          </a>
+          <div>
             <h3>Coastline Detailing PEI website</h3>
             <p>The live site for the mobile detailing business I co-own. I built and maintain it, including the booking flow.</p>
-            <p class="tags"><span>Next.js</span><span>Cloudflare</span></p>
-            <p class="links"><a href="https://coastlinedetailing.ca">Live site</a></p>
-          </article>
-          <article class="card">
-            <h3>routerd: LLM router</h3>
-            <p>A local proxy that classifies each request with simple rules and sends it to the cheapest suitable language model, escalating on failure.</p>
-            <p class="tags"><span>HTTP proxy</span><span>Routing</span><span>Automation</span></p>
-          </article>
-        </div>
+            <p class="built">Next.js, Cloudflare</p>
+            <p><a class="btn" href="https://coastlinedetailing.ca">Visit the live site</a></p>
+          </div>
+        </article>
+        <ul class="work">
+          <li>
+            <div>
+              <h3>Home server</h3>
+              <p>A Debian 13 machine I run at home. It hosts Docker services, Pi-hole DNS filtering and private search, with fail2ban, automatic security updates, scheduled health checks and restic backups with a tested restore.</p>
+              <p class="built">Debian, Docker, Pi-hole, restic</p>
+            </div>
+            <svg class="diagram" viewBox="0 0 360 170" aria-hidden="true"><path class="cable" pathLength="1" d="M180 60V85"/><path class="cable" pathLength="1" d="M60 85H300M60 85V110M180 85V110M300 85V110"/><rect class="k" x="100" y="16" width="160" height="44" rx="6"/><text class="kt" x="180.0" y="43.5" text-anchor="middle">Debian 13</text><rect class="b" x="8" y="110" width="104" height="44" rx="6"/><text class="bt" x="60.0" y="137.5" text-anchor="middle">Docker</text><rect class="b" x="128" y="110" width="104" height="44" rx="6"/><text class="bt" x="180.0" y="137.5" text-anchor="middle">Pi-hole</text><rect class="b" x="248" y="110" width="104" height="44" rx="6"/><text class="bt" x="300.0" y="137.5" text-anchor="middle">restic</text></svg>
+          </li>
+          <li>
+            <div>
+              <h3>Hernan: personal finance app</h3>
+              <p>A single-user app combining personal finance, a merged calendar (school and work shifts) and a dashboard. Node server with no runtime dependencies, React front end, SQLite storage.</p>
+              <p class="built">Node.js, React, SQLite</p>
+            </div>
+            <svg class="diagram" viewBox="0 0 360 170" aria-hidden="true"><path class="cable" pathLength="1" d="M112 24H150C180 24 170 85 208 85"/><path class="cable" pathLength="1" d="M112 85H208"/><path class="cable" pathLength="1" d="M112 146H150C180 146 170 85 208 85"/><rect class="b" x="8" y="2" width="104" height="44" rx="6"/><text class="bt" x="60.0" y="29.5" text-anchor="middle">Money</text><rect class="b" x="8" y="63" width="104" height="44" rx="6"/><text class="bt" x="60.0" y="90.5" text-anchor="middle">School</text><rect class="b" x="8" y="124" width="104" height="44" rx="6"/><text class="bt" x="60.0" y="151.5" text-anchor="middle">Work</text><rect class="k" x="208" y="55" width="144" height="60" rx="6"/><text class="kt" x="280.0" y="90.5" text-anchor="middle">One dashboard</text></svg>
+          </li>
+          <li>
+            <div>
+              <h3>Tutor app</h3>
+              <p>A study app that ingests course slide decks, serves practice questions and withholds answers until you've attempted them. It logs every attempt so progress can be measured.</p>
+              <p class="built">Python, JavaScript</p>
+            </div>
+            <svg class="diagram" viewBox="0 0 360 170" aria-hidden="true"><path class="cable" pathLength="1" d="M96 85H132"/><path class="cable" pathLength="1" d="M228 85H264"/><rect class="b" x="8" y="55" width="88" height="60" rx="6"/><text class="bt" x="52.0" y="90.5" text-anchor="middle">Slides</text><rect class="b" x="132" y="55" width="96" height="60" rx="6"/><text class="bt" x="180.0" y="90.5" text-anchor="middle">Attempt</text><rect class="k" x="264" y="55" width="88" height="60" rx="6"/><text class="kt" x="308.0" y="90.5" text-anchor="middle">Answer</text></svg>
+          </li>
+          <li>
+            <div>
+              <h3>agent-bus</h3>
+              <p>An append-only SQLite log that lets automated agents on one machine post status and read updates. It gives live visibility into running jobs without per-message cost.</p>
+              <p class="built">Python, SQLite, CLI</p>
+            </div>
+            <svg class="diagram" viewBox="0 0 360 170" aria-hidden="true"><path class="cable" pathLength="1" d="M60 60V110"/><path class="cable" pathLength="1" d="M180 60V110"/><path class="cable" pathLength="1" d="M300 60V110"/><rect class="b" x="8" y="16" width="104" height="44" rx="6"/><text class="bt" x="60.0" y="43.5" text-anchor="middle">Agent</text><rect class="b" x="128" y="16" width="104" height="44" rx="6"/><text class="bt" x="180.0" y="43.5" text-anchor="middle">Agent</text><rect class="b" x="248" y="16" width="104" height="44" rx="6"/><text class="bt" x="300.0" y="43.5" text-anchor="middle">Agent</text><rect class="k" x="8" y="110" width="344" height="44" rx="6"/><text class="kt" x="180.0" y="137.5" text-anchor="middle">Append-only log</text></svg>
+          </li>
+          <li>
+            <div>
+              <h3>routerd: LLM router</h3>
+              <p>A local proxy that classifies each request with simple rules and sends it to the cheapest suitable language model, escalating on failure.</p>
+              <p class="built">HTTP proxy, routing, automation</p>
+            </div>
+            <svg class="diagram" viewBox="0 0 360 170" aria-hidden="true"><path class="cable" pathLength="1" d="M104 85H136"/><path class="cable" pathLength="1" d="M224 85C246 85 230 38 254 38"/><path class="spare" d="M306 60V110"/><rect class="b" x="8" y="55" width="96" height="60" rx="6"/><text class="bt" x="56.0" y="90.5" text-anchor="middle">Request</text><rect class="k" x="136" y="55" width="88" height="60" rx="6"/><text class="kt" x="180.0" y="90.5" text-anchor="middle">Rules</text><rect class="b" x="254" y="16" width="104" height="44" rx="6"/><text class="bt" x="306.0" y="43.5" text-anchor="middle">Cheapest</text><rect class="b" x="254" y="110" width="104" height="44" rx="6"/><text class="bt" x="306.0" y="137.5" text-anchor="middle">Next model</text></svg>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section id="experience" aria-labelledby="exp-title">
       <div class="wrap">
         <h2 id="exp-title">Experience</h2>
-        <ol class="timeline">
+        <ol class="jobs">
           <li>
             <h3>Co-owner, Coastline Detailing PEI</h3>
-            <p class="meta">PEI · May 2025 to present</p>
+            <p class="meta">PEI, May 2025 to present</p>
             <ul>
               <li>Quote and schedule jobs, deliver the service and follow up with customers.</li>
               <li>Sort out customer concerns on site and keep written job records.</li>
@@ -185,9 +243,9 @@
     <section id="education" aria-labelledby="edu-title">
       <div class="wrap">
         <h2 id="edu-title">Education</h2>
-        <article class="card">
+        <article class="diploma">
           <h3>Computer Information Systems diploma</h3>
-          <p class="meta">Holland College · Prince Edward Island, Canada · Expected spring 2028</p>
+          <p class="meta">Holland College, Prince Edward Island, Canada, expected spring 2028</p>
           <p>Coursework: networking, operating systems, Java, databases, web development and business communications.</p>
         </article>
       </div>
@@ -197,11 +255,22 @@
       <div class="wrap">
         <h2 id="contact-title">Contact</h2>
         <p>I'm looking for IT support, helpdesk and NOC opportunities. The fastest way to reach me is email.</p>
-        <ul class="contact-list">
-          <li><span>Email</span> <a href="mailto:hernanjaeden@gmail.com">hernanjaeden@gmail.com</a></li>
-          <li><span>GitHub</span> <a href="https://github.com/hernanjaeden">github.com/hernanjaeden</a></li>
-          <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/hernanjaeden">linkedin.com/in/hernanjaeden</a></li>
+        <p class="email"><a href="mailto:hernanjaeden@gmail.com">hernanjaeden@gmail.com</a></p>
+        <ul class="links">
+          <li><a href="https://github.com/hernanjaeden">GitHub: hernanjaeden</a></li>
+          <li><a href="https://www.linkedin.com/in/hernanjaeden">LinkedIn: hernanjaeden</a></li>
         </ul>
+        <svg class="plug" viewBox="0 0 320 380" aria-hidden="true">
+          <rect class="plate" x="30" y="6" width="260" height="236" rx="14"/>
+          <circle class="screw" cx="54" cy="30" r="6"/><circle class="screw" cx="266" cy="30" r="6"/>
+          <path class="socket" d="M76 54H244V186H206V214H114V186H76Z"/>
+          <g class="cord">
+            <path class="lead-in" d="M160 226V292C160 372 240 352 330 352H2400"/>
+            <path class="tip" d="M90 68H230V176H196V246H124V176H90Z"/>
+            <path class="contacts" d="M106 68V104M122 68V104M138 68V104M154 68V104M170 68V104M186 68V104M202 68V104M218 68V104"/>
+          </g>
+          <circle class="led" cx="98" cy="206" r="6"/>
+        </svg>
       </div>
     </section>
   </main>

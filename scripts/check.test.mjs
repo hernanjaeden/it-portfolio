@@ -42,7 +42,7 @@ if (real.status !== 0) throw new Error(`real page should pass: ${real.stderr}`);
 for (const [name, edit, remove, expected] of cases) {
   const dir = mkdtempSync(join(tmpdir(), "chk-"));
   try {
-    for (const f of ["index.html", "styles.css", "sitemap.xml", "og.png"]) cpSync(join(root, f), join(dir, f));
+    for (const f of ["index.html", "styles.css", "sitemap.xml", "og.png", "assets"]) cpSync(join(root, f), join(dir, f), { recursive: true });
     const page = join(dir, "index.html");
     writeFileSync(page, edit(readFileSync(page, "utf8")));
     if (remove) rmSync(join(dir, remove));
