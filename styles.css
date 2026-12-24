@@ -191,5 +191,8 @@ footer p { margin: 0; }
   .email a { font-size: 13pt; }
   .hero .wrap, .feature, .work > li { display: block; }
   .bay, .work > li, .jobs > li { break-inside: avoid; }
-  .links a::after { content: " (" attr(href) ")"; font-size: .85em; }
+  .hero, #about, section { padding-block: .5rem; }
+  .panel { padding: 0; }
+  .note { margin-top: 0; }
+  .links a::after { content: "(" attr(href) ")"; font-size: .85em; margin-left: .5em; }
 }
