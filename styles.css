@@ -184,7 +184,6 @@ a.shots:hover .phone { transform: translateY(-10px); }
 .days i::before { content: ""; position: absolute; inset: auto 0 0; margin-inline: auto; max-width: 24px; height: calc(var(--n, 0) / 32 * 100%); background: var(--c); border-radius: 4px 4px 0 0; }
 .days i:hover { background: rgb(255 255 255 / .08); }
 .days b { position: absolute; left: 50%; bottom: calc(var(--n) / 32 * 100% + .15rem); translate: -50%; font-size: .875rem; line-height: 1.3; }
-.days .none { background: repeating-linear-gradient(135deg, #4a7585 0 2px, transparent 2px 6px); }
 .failed { --c: var(--down); }
 .low { --c: var(--accent); }
 .mem { --c: #6fb1ff; }
